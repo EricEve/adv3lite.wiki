@@ -34,8 +34,25 @@ Every other physical object simulated in an adv3Lite game is represented by a pr
 
 Adv3Lite also follows the fairly standard IF _containment model_ whereby some physical objects (Things) can be placed on, in, under or behind others of the appropriate type (for example, objects can be placed _in_ a Container or _on_ a Surface).
 
+## Sample Object Definitions
 
+A very basic definition of a pair of rooms the player character could travel between might look like this:
 
+```
+hall: Room 'Hall'
+   "This is the hall. The lounge lies to the west. "
+
+   west = lounge
+;
+
+lounge: Room 'Lounge'
+   "This is the lounge. The hall lies to the east. "
+
+    east = hall
+;
+```
+
+Note that in each case the object definition starts with the programmatic name of the object (here the room) in question, `hall` or `lounge`, and is terminated with semicolon. The object's name is in each case followed by a colon followed by the object's class, here `Room`. The text that follows in a single-quoted string, `'Hall'` or `'Lounge'` defines the Room's roomTitle property (which is displayed when the Player Character enters the room or the player issues a LOOK command). The text that follows in a double-quoted string, such as `"This is the hall. The lounge lies to the west. "`, defines the Room's desc property, the room's description that is displayed following its name. Finally the west property of the hall is pointed to the lounge, and the east property of the lounge to the hall, so that the player character can move west and east between them.
 
 
 
