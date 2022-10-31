@@ -1,3 +1,12 @@
+# Obtaining Adv3Lite
+
+The most up-to-date versions of the adv3Lite source files and documentation may be downloaded directly from this repository, with the proviso that these are pre-release versions and that (for reasons of space) they currently don't include the Library Reference Manual (which most users of adv3Lite are likely to find highly useful sooner rather than later once they get beyond learning the basics to start developing their own games/works of interactive fiction).
+
+Prospective users may therefore prefer to download a zip file of the latest [beta](https://www.dropbox.com/s/i4hpqg8pykqj5jy/adv3Lite16beta.zip?dl=0) of adv3Lite 1.6. Although this is still a beta and doesn't contain the most recent changes reflected in this repository, it corrects a number of known issues with the previous version 1.5 release and contains the Library Reference Manual along with all the other documentation. It also, of course, includes most of the feature updates that will come with version 1.6.
+
+Instructions on installing adv3Lite and getting it up and running are included with the documentation that you'd download alongside the adv3Lite library, but are reproduced below for your convenience. They are written on the assumption that adv3Lite will have been downloaded in a zip file, but apart from any references to unzipping they will apply equally well to any download direct from this repository.
+
+
 # Installing Adv3Lite and Creating a Project
 
 ## Windows Users: Installing and Creating a Project in Windows Workbench
@@ -63,7 +72,7 @@ If all goes well, you should see a string of messages in the Terminal window, an
 Alternatively, you can run the game directly in the Terminal by typing 'frob buglar.t3' and hitting Return.
 Keep the Terminal window open and press the Up arrow on the keyboard each time you want to do a compile, as this will reload the last command line that you typed (t3make etc.).
 
-## Running Your Game
+# Running Your Game
 If you're running Workbench, once again, this is easy - press the F5 key (or select the "Go" command on the "Debug" menu, or click the equivalent toolbar button).
 
 If you're not running Workbench, at your system command prompt, type
