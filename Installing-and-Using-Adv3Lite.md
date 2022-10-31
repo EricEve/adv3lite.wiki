@@ -67,8 +67,9 @@ Keep the Terminal window open and press the Up arrow on the keyboard each time y
 If you're running Workbench, once again, this is easy - press the F5 key (or select the "Go" command on the "Debug" menu, or click the equivalent toolbar button).
 
 If you're not running Workbench, at your system command prompt, type
+
 ```
    t3run mygame
-``
+```
 
 But you should check the README file that came with your system's download package - the program name might not be the same everywhere, and of course you should replace "mygame" with the name you actually gave your game, such as "burglar".
