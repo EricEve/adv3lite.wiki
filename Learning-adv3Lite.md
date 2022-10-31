@@ -62,7 +62,7 @@ Finally, one could populate the lounge with a few physical objects by following 
 ;
 
 ++ newspaper: Thing 'newspaper; of[prep] daily; garble copy paper'
-   "It's a copy of the <i>Daily Garble</i>. "
+   "It's a copy of the Daily Garble. "
 
    readDesc = "You flick though it and find it's full of the usual gossip, half-truths, and downright disinformation ."
 ;
@@ -83,4 +83,6 @@ This just leaves the rather cryptic looking single-quoted strings that immediate
 
 At the same time, this first section (the words before the first semicolon) enable the player to use the same words to refer to the sane objects in their commands, so that the parser will understand what is meant by TAKE SMALL TABLE or EXAMINE NEWSPAPER or GET ON SOFA. But the player may also use other words to describe the same objects, especially words that are mentioned in those objects' descriptions. So, for example, players might type GET ON LONG BLUE SOFA or TAKE WOODEN TABKE or READ COPY OF THE DAILY GARBLE, and we need to make sure such commands will be understood as intended. That is what the second and third sections of the vocab property are for. The second section (between the first and second semicolons) defines a list of additional _adjectives_ that players can use to refer to the object in question, while the third section (the words after the second semicolon) lists the additional _nouns_ that can be used for the same purpose. Finally, the '[prep]' after 'of' in the newspaper's vocab marks 'of' as a preposition, so we can refer to the newspaper as COPY OF DAILY GARBLE but not just OF.
 
+For further examples of how all this might function in the context of a piece of interactive fiction implemented in adv3Lite, in the context of a complete but tiny game that contains the other code needed for it to actually compile and run, see the heavily annotated source code listing for the adv3Lite version of [Cloak of Darkness](Cloak-of-Darkness).
 
+There is a great deal more to learn about TADS 3 and adv3Lite than this if you want to write works of interactive fiction that are at all interesting, but a great deal of game authorship in TADS 3/adv3Lite involves defining objects along the lines indicated here, so if you can master that, you'll be off to a good start.
