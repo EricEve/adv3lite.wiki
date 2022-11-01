@@ -6,7 +6,7 @@ The origin, aims and design principles underlying adv3Lite are discussed on the 
 
 If you're interested in trying adv3Lite or in updating your current version, you may wish to refer to the [Installing and Using Adv3Lite](./Installing-and-Using-Adv3Lite) page. Or you can download the latest iteration of the adv3Lite version 1.6 beta from [Dropbox](https://www.dropbox.com/s/i4hpqg8pykqj5jy/adv3Lite16beta.zip?dl=0). If so, you may wish to create an adv3Lite folder under your TADS 3/extensions folder to copy the files into (or else delete the contents of your existing adv3Lite folder and then extract the contents of the Dropbox zipfile into there).
 
-Adv3Lite comes with an abundant selection of reference and tutorial documentation, but if you need help on getting started with learning how to use the system you can consult the [Learning adv3Lite](/Learning-adv3Lite) page.
+Adv3Lite comes with an abundant selection of reference and tutorial documentation, but if you need help on getting started with learning how to use the system you can consult the [Learning adv3Lite](./Learning-adv3Lite) page.
 
 You may then find it helpful to look at the [Cloak of Darkness](./Cloak-of-Darkness) listing, either as a learning exercise, or simply to see what a short game implemented in adv3Lite looks like. Cloak of Darkness is a kind of Interactive Fiction equivalent of a "hello world" program, although it does a little more than that analogy suggests.
 
