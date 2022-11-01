@@ -10,4 +10,6 @@ Adv3Lite comes with an abundant selection of reference and tutorial documentatio
 
 You may then find it helpful to look at the [Cloak of Darkness](./Cloak-of-Darkness) listing, either as a learning exercise, or simply to see what a short game implemented in adv3Lite looks like. Cloak of Darkness is a kind of Interactive Fiction equivalent of a "hello world" program, although it does a little more than that analogy suggests.
 
-Finally, for guidance on submitting bug reports, feature requests, and potential code fixes to adv3Lite, please see the [Contributing](./Contributing) page.
+For guidance on submitting bug reports, feature requests, and potential code fixes to adv3Lite, please see the [Contributing](./Contributing) page.
+
+Finally, ad3Lite users thinking of updating to (or trying out) the latest 1.6 beta may wish to view the [Changelog](./Changelog). 
