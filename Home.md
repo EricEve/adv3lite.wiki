@@ -1,5 +1,3 @@
-Welcome to the adv3lite wiki!
+This wiki aims to give users and potential users of adv3Lite the information they need to decide whether adv3Lite may be for them, and if so how they can obtain it, use it, and, if they so wish, contribute to it.
 
-At this point I'm experimenting with creating a wiki that may, with time, explain what adv3Lite is about, how to use it, and possibly even how to contribute to it.
-
-So far there's a page describing the [origins and aims](https://github.com/EricEve/adv3lite/wiki/Design-Aims) of adv3Lite and a page showing an adv3Lite implementation of the [Cloak of Darkness](https://github.com/EricEve/adv3lite/wiki/Cloak-of-Darkness) game (a kind of Interactive Fiction equivalent of a "Hello World" program). Hopefully more content will follow in the weeks to come.
+Adv3Lite is a _library_ of software modules, written in the TADS 3 language, for use with the [TADS 3](https://www.tads.org) Interactive Fiction authoring system.
