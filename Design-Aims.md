@@ -1,3 +1,6 @@
+# Introduction
+The suffix _-Lite_ in adv3Lite may suggest something cut-down and less functional than the parent adv3, but that would be misleading. Advd3Lite may have started out which some such conception but has evolved into something much more than adv3 minus (as it were). If we were to start over, it might have been better to call it adv3Mod (where 'Mod' would imply both modified and [modular](#Modular). Here we explain the origins and the developing design aims of adv3Lite to show how it has grown into a feature-rich but potentially less cumbersome to the original adv3 library that comes with TADS 3.
+
 # The Origins of Adv3Lite 
 Adv3Lite originated from two, or perhaps three, different sources.
 
