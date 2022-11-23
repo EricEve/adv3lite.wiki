@@ -1,4 +1,4 @@
-# Version 1.6β 01-Nov-2022
+# Version 1.6β 23-Nov-2022
 
 The Thing class now defines a new **checkRemove(obj)** which can be used to allow the Thing in question to object to the removal of obj. This is intended to be called at the check stage of action handling, so that checkRemove(obj) can prevent the removal of obj simply by displaying a message. Currently, the library only calls checkRemove(obj) from the check stage of the TAKE action (which covers most cases where an object is likely to be removed from a container, including commands that would result in an implicit TAKE). Game code may, however, wish to call checkRemove() from the check stage of other actions, depending on how they are implemented, if they could result in the removal of an object from its container without the actor taking the object. In some cases it may be easier to use the checkReach(actor) method to do this, especially where what is being modelled is the inaccessibility of the object to the player character's touch.
 
@@ -137,6 +137,9 @@ Fixed bug that could cause a run-time error when attempting to attach one object
 
 ---
 Fixed (hopefully!) an obscure bug that could result in a game not reporting anything when the player character opens an openable container from the inside.
+
+---
+Fixed bug that prevented the display of an implicit action report, such as "(first taking the doodah)" if the main action failed at the check stage.
 
 ---
 Changed the English language grammar for the implicit TELL ABOUT command to avoid the parser misinterpreting commands of the form TELL HER ABOUT FOO (for which the parser was misinterpreting HER as a possessive and replying with contextually inappropriate statements such as "Martha doesn't appear to have any about foo.")
