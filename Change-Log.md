@@ -109,7 +109,7 @@ Tweaked the order in which the verify routine for locking or unlocking an indire
 There is now a **<.unreveal key>** tag which reverses the effect of a <.reveal key> tag, along with a gUnrevealed(key) macro that undoes the effect of gRevealed(key). This is primarily intended for use outside conversational contexts where game authors want to use the revealed/unrevealed mechanism as a covenient way to set and unset flags.
 
 ---
-It is now possible to control the order in which rooms in a SenseRegion have their contents listed/described in response to an intransitive LOOK, LISTEN or SMELL command by using either the room's listOrder property, or, for finer-grained control, its remoteRoomListOrder(pov) (based on a suggestion posted on intfiction.org by Joey "Jess" Cramsey).
+It is now possible to control the order in which rooms in a SenseRegion have their contents listed/described in response to an intransitive LOOK, LISTEN or SMELL command by using either the room's listOrder property, or, for finer-grained control, its **remoteRoomListOrder(pov)** (based on a suggestion posted on intfiction.org by Joey "Jess" Cramsey).
 
 ---
 Fixed bug that caused spurious implicit action reports when trying to go through a locked door (with a GO THROUGH DOOR command).
