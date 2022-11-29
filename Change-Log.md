@@ -110,8 +110,8 @@ There is now a **<.unreveal key>** tag which reverses the effect of a <.reveal k
 
 ---
 It is now possible to control the order in which rooms in a SenseRegion have their contents listed/described in response to an intransitive LOOK, LISTEN or SMELL command by using either the room's listOrder property, or, for finer-grained control, its remoteRoomListOrder(pov) (based on a suggestion posted on intfiction.org by Joey "Jess" Cramsey).
----
 
+---
 Fixed bug that caused spurious implicit action reports when trying to go through a locked door (with a GO THROUGH DOOR command).
 
 ---
