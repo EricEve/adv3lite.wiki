@@ -112,6 +112,9 @@ There is now a **<.unreveal key>** tag which reverses the effect of a <.reveal k
 It is now possible to control the order in which rooms in a SenseRegion have their contents listed/described in response to an intransitive LOOK, LISTEN or SMELL command by using either the room's listOrder property, or, for finer-grained control, its **remoteRoomListOrder(pov)** (based on a suggestion posted on intfiction.org by Joey "Jess" Cramsey).
 
 ---
+The TravelConnector class now maintains a list of actors, vehicles and push-travelers that have traversed the TravelConnector over the course of the game. This list is stored in the new **traversedBy** property, which can be queried by the new **hasBeenTraversedBy(actor)** method. The common case of testing whether the TravelConnector has been traversed by the player character can be carried out by simply querying the **traversed** property.
+
+---
 Fixed bug that caused spurious implicit action reports when trying to go through a locked door (with a GO THROUGH DOOR command).
 
 ---
