@@ -2,7 +2,7 @@
 
 The most up-to-date versions of the adv3Lite source files and documentation may be downloaded directly from this repository, with the proviso that these are pre-release versions and that (for reasons of space) they currently don't include the Library Reference Manual (which most users of adv3Lite are likely to find highly useful sooner rather than later once they get beyond learning the basics to start developing their own games/works of interactive fiction).
 
-Prospective users may therefore prefer to download a zip file of the latest [release](https://www.dropbox.com/s/d4day7l2etd9z0w/adv3Lite16.zip?dl=0) of adv3Lite 1.6. This contains the Library Reference Manual along with all the other documentation. 
+Prospective users may therefore prefer to download a zip file of the latest [release](https://www.dropbox.com/s/9zeeoyzza6o4omu/adv3Lite16-1.zip?dl=0) of adv3Lite 1.6.1. This contains the Library Reference Manual along with all the other documentation. 
 
 Instructions on installing adv3Lite and getting it up and running are included with the documentation that you'd download alongside the adv3Lite library, but are reproduced below for your convenience. They are written on the assumption that adv3Lite will have been downloaded in a zip file, but apart from any references to unzipping they will apply equally well to any download direct from this repository.
 
