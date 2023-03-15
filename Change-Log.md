@@ -2,42 +2,41 @@
 # Version 1.6.1 12-March-2023
 
 The default value of **ParseErrorQuestion.priority** has been changed to true. This means that player input in response to a parser query will be understood as a response to that query before being interpreted as a new command (if the latter is possible). So, for example, if the parser responds to X WALL, which 'Which do you mean, the east wall or the west wall?', the response EAST will be taken as meaning the player meant to refer to the east wall rather than being interpreted as a GO EAST command (as it previously would have been).
----
+
 The okaySetMsg property has been moved from the Settable class to the Thing class, and is now used On Thing in place of the DMsg() previously used to report the effect of setting something to somethinq. This ensures that overriding okaySetMsg should consistently behave as expected.
----
+
 All the occurrences of gDobj and gIobj within verify routines have been replaced with [gVerifyDobj and gVerifyIobj](https://github.com/EricEve/adv3lite/wiki/Change-Log/actres.htm#gTentative) (respectively). This should help guard against any further run-time error bugs of the kind noted below in relation to locks and keys (that is, run-time errors resulting from attempts by verify routines to reference gDobj or gIobj before the parser has determined what their values are).
----
+
 The new Action property [failedActionCountsAsTurn](https://github.com/EricEve/adv3lite/wiki/Change-Log/actres.htm#failturn) allows game code to optionally make actions that fail at the verify stage not count as a turn (so that no furthern turn processing takes place).
----
+
 There is now a new [EventListItem](https://github.com/EricEve/adv3lite/extensions/docs/eventlistitem.html) extension, which allows the definition of items in EventLists that can be used conditionally, a little like AgendaItems.
----
+
 The library module extras.t now defines a [MinorItem](https://github.com/EricEve/adv3lite/wiki/Change-Log/extra.htm#minoritem) class (based on work by Joey Cramsey) which can be used to define unobtrusive items that should only be mentioned in response to LOOK or WHATEVER ALL under certain circumstances (such as being directly in the outermost room, the actor's location, or the player character's inventory).
----
+
 The SensoryEmanation class has been changed so that SensoryEmanations are by default hidden from actions applied to ALL that are not relevant to the kind of SensoryEmanation involved (in other words, a SensoryEmanation will not respond to FOO ALL unless FOO is either EXAMINE or whichever is appropriate of SMELL or LISTEN TO). Hopefully, this is a minor improvement (avoiding unnecessary clutter in respose to FOO ALL commands) that will not cause any problematic issues with backward compatibility, but any games that wish to reinstate the old behaviour can do so by overriding the hideFromAll(action) method on the SensoryEmanation class.
----
+
 The header file advlite.h now defines the constant ADV3LITE_H (previously it instead defined ADV3_H).In theory this could allow game code to detect whether the game is written using adv3Lite or adv3 (which defines the constant ADV3_H in its header file(. This may, however, be of limited use since the constant is only defined for source files which in any case include the appropriate header file.
----
+
 The Room class now defines a new noScriptAfterListen property which, if true (the default) prevents the room's [roomDaemon()](https://github.com/EricEve/adv3lite/wiki/Change-Log/room.htm#roomdaemon) method calling the room's doScript() method on the same turn as an intransitive LISTEN command. The purpose of this is to prevent the clash that might otherwise occur between the output of a LISTEN command and an atmospheric message describing a sound, thereby avoiding output like:
 
 >LISTEN
 You hear nothing out of the ordinary.
 You hear the hoot of a distant owl.
 The Action class now has an [isConversational](https://github.com/EricEve/adv3lite/wiki/Change-Log/actoroverview.htm#conversational) property that can be used to test whether an action is conversational. This is defined as true on all the conversatinal actions such as TalkTo, AskAbout, TellAbout and so on.
----
+
 The statuslineExitLister.showListEmpty() method now uses BMsg(status line noexits, '<i>None</i>' instead of just '<i>None</i>' to display an empty list of exits in the status line. This makes it easier to customize what's shown by using a CustomMessages object, which may, for example, be useful in situations where there is a way of moving from the current location but not by using the usual direction commands. Note that the other types of exit lister already use BMsg or DMsg for this purpose.
----
+
 According to the manual, the actor's current room should be included in the list of objects whose smellDesc or listenDesc is displayed in response to an intransitive SMELL or LISTEN command, but this wasn't happening. This has now been fixed so that the room is included in the list of objects, making it easier to associate an atmospheric smell or noise to a location.
----
+
 Fixed bugs that could caused run-time errors when trying to unlock a door while holding the wrong key.
----
+
 Fixed bug that could cause a run-time error or inappropriate messge with tryng to unlock a door without the right key (by changing cannotUnlockWithMsg from incorrectly referencing the direct object to correctly referencing the indirect object of the command).
----
+
 Fixed bug that could upset subject-verb agreement in a string of verbs following the use of the {s/?ed} parameter substitution. Also added a new {aac} parameter substition (devised by Joey "Jess" Cramsey) as a workaround for any similar problems that might occur.
----
+
 Fixed bug that prevented the names of responding objects to be listed in respond to a LISTEN TO command applied to multiple objects.
----
+
 Fixed bug in askMissingObject() that could cause run-time errors by resetting objects to nil at the wrong point. This might manifest, for example, when issuing a LOCK command without specifying a key.
----
 
 # Version 1.6 12-December-2022
 
