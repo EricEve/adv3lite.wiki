@@ -14,6 +14,8 @@ Tutorials
 * _Learning TADS 3 with Adv3Lite_ (a systematic exposition of the main language and library features)
 * _Adv3Lite Tutorial_ (a less systematic walkthrough of creating three games of increasing complexity)
 
+To access the documentation, first install the latest release, typically to `Documents\TADS 3\Extensions`. Then, navigate to the docs folder and open the index.htm in a browser. You may want to bookmark the page for future use. This index.htm file gives you the adv3Lite Bookshelf containing links to all the other adv3Lite documentation.
+
 Most new users will probably do best to start with [Learning TADS 3 with adv3Lite](../tree/master/docs/learning/LearningT3Lite.pdf), which covers the core of what you need to know both about the TADS 3 language and the adv3Lite library, and then go on to use the reference material to refresh their memory and/or find out about some of the more advanced/less commonly used features of TADS 3 and adv3Lite. Some experienced users of TADS 3 already familiar with adv3 may prefer to leap straight into the Adv3Lite Library Manual as the fastest way for them to get up to speed on how adv3Lite differs from adv3.
 
 # A Very Short Primer
