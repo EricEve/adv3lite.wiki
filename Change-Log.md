@@ -60,7 +60,7 @@ Bug fixed that caused a run-time error when issuing commands to NPCs.
 Bugs fixed that could cause a run-time error with a TAKE FROM command. Other aspects of verification on the dobj of a TAKE FROM command have also been tweaked to take into account situations where there may be more than one plausible indirect objects.
 
 ---
-Fixed a several other meessages for TIActions that could cause run-time errors if they referenced the iobj before it had been fully resolved.
+Fixed several other meessages for TIActions that could cause run-time errors if they referenced the iobj before it had been fully resolved.
 
 ---
 
