@@ -17,7 +17,7 @@ The Room class now defined smellSize = large and soundSize = large, which gives 
 The order of events in Actor.travelVia() has been tweaked so the departure message is displayed just before the travel takes place instead of just after. This ensures that the direction-specifc departure message is shown instead of the generic one, as previously.
 
 ---
-There is now a new **[DSDoor]** (double-sided door) class which allows a straightforward door to be implemented as a single object instead of having to define each side of the door as a separate Door object. While this to some extent duplicates the function of the the [SymDoor](https://github.com/EricEve/adv3lite/extensions/docs/symconn.htm#symdoor) class defined in the symconn extension, the DSDoor class allows simpler doors to be implemented without needing to include the symconn extension, the full functionality of which game authors may not always want.
+There is now a new **[DSDoor]** (double-sided door) class which allows a straightforward door to be implemented as a single object instead of having to define each side of the door as a separate Door object. While this to some extent duplicates the function of the the SymDoor class defined in the symconn extension, the DSDoor class allows simpler doors to be implemented without needing to include the symconn extension, the full functionality of which game authors may not always want.
 
 ---
 A runtime error could occur if a command such as PUT PEN was issued near the start of the game, before any previous commands had selected an indirect object. The change to the definition of gVerifyIobj is one of a series of tweaks designed to fix this bug, the other main one being a small tweak to Parser.selectObjs() to prevent it trying to disambiguate unnecessarily.
@@ -28,12 +28,12 @@ Several problems with Attachables (and related classes) have been sorted out, an
 POSSIBLE RISK OF INCOMPATIBILITY. The one exception is that if a SimpleAttachable starts out attached to another object, then the object to which it starts out attached should be defined on its initiallyAttachedTo property instead of the attachedTo property as previously. (This is to facilitate greater consistency in the implementation elsewhere).
 
 ---
-The disambiguation prompt now enumerates the options the player can choose from, e.g. "Which coin do you mean? (1) The gold coin on the table, , (2) The gold coin on the floor, or (3) The silver coin?", to allow playes to select one of the options by simply typing the appropriate number. Currently, this works with a list of up to 12 options, on the assumption that a player should never normally be presented with a diambiguation list even that long.
+The disambiguation prompt now enumerates the options the player can choose from, e.g. "Which coin do you mean? **(1)** The gold coin on the table, **(2)** The gold coin on the floor, or **(3)** The silver coin?", to allow players to select one of the options by simply typing the appropriate number. Currently, this works with a list of up to 12 options, on the assumption that a player should never normally be presented with a disambiguation list even that long.
 
 If this new behaviour is not desired it can be disabled by setting libGlobal.enumerateDisambigOptions to nil. It can also be toggled on and off under player control using the command TOGGLE DISAMBIGUATION ENUMERATION which can be abbreviated to TOGGLE DISAMBIG ENUM or just DISAMBIG ENUM.
 
 ---
-Added a chapter on Library [Macros](https://github.com/EricEve/adv3lite/wiki/Change-Log/macros.htm) to this manual.
+Added a chapter on Library Macros the manual.
 
 ---
 The spelling oƒ the Thing property canGoThroughMe has been corrected (from the previously mis-spelled canGoThrougMe).
@@ -61,6 +61,7 @@ Bugs fixed that could cause a run-time error with a TAKE FROM command. Other asp
 
 ---
 Fixed a several other meessages for TIActions that could cause run-time errors if they referenced the iobj before it had been fully resolved.
+
 ---
 
 # Version 1.6.1  12-March-2023
