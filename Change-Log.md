@@ -1,3 +1,49 @@
+#Version 1.6.2 (01-Mar-2024)
+
+The behaviour of the DROP action has been changed to allow objects to be dropped directly from a BagOfHolding (or other containers, if game authors so wish). The new Thing property canDropContents controls whether or not a DROP command will attempt an implicit TAKE FROM on an object an actor wishes to drop, when the object is in a container (on which canDropContents is defined) held by the actor. By default, canDropContents is true on the BagOfHolding class and nil on everything else (the logic of this being that players might reasonably expect a BagOfHolding to act as a direct extension to their inventory without requiring any further inventory management busy work). Game code can, of course, define canDropContents as true on other container objects if it is desired to extend this behaviour to them as well.
+
+To facilitate this new behaviour, the handling of the DROP action now employs a new [objCarried](https://github.com/EricEve/adv3lite/wiki/Change-Log/actres.htm#preconds) PreCondition.
+---
+The definition of gVerifyIobj has been changed so that it evaluates to a new dummy failVerifyObj if gTentativeIobj[] is an empty list, thereby preventing potential runtime errors if an attempt is made to evaluate gTentativeIobj in this situation. A similar change has been made to gVerifyDobj. The new failVerifyObj is defined to fail all actions at the verify stage as being inaccessible, so should never be used as a valid object choice for any command.
+---
+The Thing class now defines allowImplicitSay = nil in order to avoid warnings that might otherwise arise when compiling without the file actor.t present (which might occur, for example, when using adv3Liter).
+---
+The Room class now defined smellSize = large and soundSize = large, which gives better results if the player enters a command to smell or listen to the current location (e.g. SMELL DINING ROOM).
+---
+The order of events in Actor.travelVia() has been tweaked so the departure message is displayed just before the travel takes place instead of just after. This ensures that the direction-specifc departure message is shown instead of the generic one, as previously.
+---
+There is now a new [DSDoor](https://github.com/EricEve/adv3lite/wiki/Change-Log/door.htm#dsdoor) (double-sided door) class which allows a straightforward door to be implemented as a single object instead of having to define each side of the door as a separate Door object. While this to some extent duplicates the function of the the [SymDoor](https://github.com/EricEve/adv3lite/extensions/docs/symconn.htm#symdoor) class defined in the symconn extension, the DSDoor class allows simpler doors to be implemented without needing to include the symconn extension, the full functionality of which game authors may not always want.
+---
+A runtime error could occur if a command such as PUT PEN was issued near the start of the game, before any previous commands had selected an indirect object. The change to the definition of gVerifyIobj is one of a series of tweaks designed to fix this bug, the other main one being a small tweak to Parser.selectObjs() to prevent it trying to disambiguate unnecessarily.
+---
+Several problems with Attachables (and related classes) have been sorted out, and the Attachable family of classes streamlined. The code for attaching and detaching is now defined on SimpleAttachable in such a way that it can be inherited by the other Attachable classes. The attachedTo property should now be regarded as read-only. With one exceeption, there should be no change to the way these classes behave, except that they should now behave more reliably.
+
+POSSIBLE RISK OF INCOMPATIBILITY. The one exception is that if a SimpleAttachable starts out attached to another object, then the object to which it starts out attached should be defined on its initiallyAttachedTo property instead of the attachedTo property as previously. (This is to facilitate greater consistency in the implementation elsewhere).
+---
+The disambiguation prompt now enumerates the options the player can choose from, e.g. "Which coin do you mean? (1) The gold coin on the table, , (2) The gold coin on the floor, or (3) The silver coin?", to allow playes to select one of the options by simply typing the appropriate number. Currently, this works with a list of up to 12 options, on the assumption that a player should never normally be presented with a diambiguation list even that long.
+
+If this new behaviour is not desired it can be disabled by setting libGlobal.enumerateDisambigOptions to nil. It can also be toggled on and off under player control using the command TOGGLE DISAMBIGUATION ENUMERATION which can be abbreviated to TOGGLE DISAMBIG ENUM or just DISAMBIG ENUM.
+---
+Added a chapter on Library [Macros](https://github.com/EricEve/adv3lite/wiki/Change-Log/macros.htm) to this manual.
+---
+The spelling oƒ the Thing property canGoThroughMe has been corrected (from the previously mis-spelled canGoThrougMe).
+---
+The spelling oƒ defaultSayResponse has been corrected in dobjFor(SayTo) in actor.t.
+---
+The spelling of appliesto on ownerDistinguisher has been corrected to appliesTo.
+---
+Corrected typo in the postures.t extension that prevented it from compiling.
+---
+Corrected multiple mispellings of "explicit" as "explict", most notably in the response to a TERSE command (but elsewhere only in comments in the code).
+---
+Corrected cannotThrowToMsg to refer to the iobj (the object thrown to) rather than the dobj (the object being thrown).
+---
+Bug fixed that caused a run-time error when issuing commands to NPCs.
+---
+Bugs fixed that could cause a run-time error with a TAKE FROM command. Other aspects of verification on the dobj of a TAKE FROM command have also been tweaked to take into account situations where there may be more than one plausible indirect objects.
+---
+Fixed a several other meessages for TIActions that could cause run-time errors if they referenced the iobj before it had been fully resolved.
+---
 
 # Version 1.6.1  12-March-2023
 
