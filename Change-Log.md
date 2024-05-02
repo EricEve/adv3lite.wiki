@@ -44,7 +44,8 @@ A new **Scenery** class has been added to facilitate the creation of multiple De
       ['leaves';green;; them', The leaves are all varies shades of green. '],`
       ['twigs;;;them', nullObj]`
       ['sunlight; dappled', 'Dappled sunlight filters through the leaves and branches overhead. ']  `
-   ] ``` 
+   ] 
+```
 
 The nullObj in the 'twigs' line causes any attempt to refer to the twigs to be responded to with "That's not something you need to refer to. "
 
