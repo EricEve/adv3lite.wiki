@@ -1,4 +1,4 @@
-Version 2.1.1 (04-Sept-2024)
+# Version 2.1.1 (04-Sept-2024)
 
 
 Fixed an issue with the way the location of a MultiLoc is calculated when one of the locations of the MultiLoc is in a room visible from another room in the same SenseRegion and the actor is in that other room (previously this could result in the actor not being able to view the MultiLoc, even though it should have been possible).
