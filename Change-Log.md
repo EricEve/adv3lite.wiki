@@ -10,7 +10,7 @@ The message explaining how to toggle the enumeration and/or hyperlinking of conv
 The <.assume> style tag was defined in the library but not actually used. It is now used in a couple of places where its description suggests it should be appropriate, in implicit action reports and announcements of objects the parser assumed the player meant when they weren't explicitly specified, e.g., ('with the gold key').
 ---
 
-An explanation of style tags has now been added to the chapter on [Input and Output Issues](https://github.com/EricEve/adv3lite/wiki/Change-Log/output.htm#style).
+An explanation of style tags has now been added to the chapter on Input and Output Issues.
 ---
 
 The extraReport function now permits the expansion of style tags as well as message substitution parameters.
