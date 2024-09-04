@@ -1,18 +1,19 @@
 # Version 2.1.1 (04-Sept-2024)
 
+
 Fixed an issue with the way the location of a MultiLoc is calculated when one of the locations of the MultiLoc is in a room visible from another room in the same SenseRegion and the actor is in that other room (previously this could result in the actor not being able to view the MultiLoc, even though it should have been possible).
 ---
 
 The message explaining how to toggle the enumeration and/or hyperlinking of conversation topic suggestions has been tidied up into a more compressed form. It has also been changed to use the notification style tag rather than the parser style tag, since this is more consistent with how these style tags are meant to be used. The same change has been applied to a couple of other messages, such as those for turning on and off the notification of score changes.
 ---
 
-The <.assume> style tag was defined in the library but not actually used. It is now used in a couple of places where its description suggests it should be appropriate, in implicit action reports and annoucements of objects the parser assumed the player meant when they weren't explicitly specified, e.g., ('with the gold key').
+The <.assume> style tag was defined in the library but not actually used. It is now used in a couple of places where its description suggests it should be appropriate, in implicit action reports and announcements of objects the parser assumed the player meant when they weren't explicitly specified, e.g., ('with the gold key').
 ---
 
 An explanation of style tags has now been added to the chapter on [Input and Output Issues](https://github.com/EricEve/adv3lite/wiki/Change-Log/output.htm#style).
 ---
 
-The extraReport function now permits the expansion of style tags as well as message substition parameters.
+The extraReport function now permits the expansion of style tags as well as message substitution parameters.
 ---
 
 The messages confirming that pulling and pushing have taken place have been corrected by the addition of a full stop and a trailing space.
