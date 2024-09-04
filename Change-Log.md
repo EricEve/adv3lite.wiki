@@ -1,39 +1,39 @@
 # Version 2.1.1 (04-Sept-2024)
 
-The behaviour of the **MoveTo** action has be modified (with a small RISK OF AFFECTING EXISTING CODE). The previous behaviour could often prove counter-intuitive or confusing. The main purpose of the MOVE TO command was and is to allow notional relocation of objects to a particular vicinity within a room, e.g. so that the player might need to use the command MOVE CHAIR TO BOOKCASE before standing on the chair to reach the top shelf of the bookcase, in which case the chair's movedTo property becomes set to the bookcase (for game code to check). But this probably doesn't feel like the expected behaviour when the indirect object of a MOVE TO command is a container or surface. e.g. MOVE PEN TO BOX or MOVE BOOK TO SHELF, so now when the indirect object of a MOVE TO command is a container, the command will be converted to PUT IN and when it's a surface the command will be converted to PUT ON.
-
 
 Fixed an issue with the way the location of a MultiLoc is calculated when one of the locations of the MultiLoc is in a room visible from another room in the same SenseRegion and the actor is in that other room (previously this could result in the actor not being able to view the MultiLoc, even though it should have been possible).
----
 
+---
 The message explaining how to toggle the enumeration and/or hyperlinking of conversation topic suggestions has been tidied up into a more compressed form. It has also been changed to use the notification style tag rather than the parser style tag, since this is more consistent with how these style tags are meant to be used. The same change has been applied to a couple of other messages, such as those for turning on and off the notification of score changes.
----
 
+---
 The <.assume> style tag was defined in the library but not actually used. It is now used in a couple of places where its description suggests it should be appropriate, in implicit action reports and announcements of objects the parser assumed the player meant when they weren't explicitly specified, e.g., ('with the gold key').
----
 
+---
 An explanation of style tags has now been added to the chapter on Input and Output Issues.
----
 
+---
 The extraReport function now permits the expansion of style tags as well as message substitution parameters.
----
 
-The messages confirming that pulling and pushing have taken place have been corrected by the addition of a full stop and a trailing space.
 ---
+The messages confirming that pulling and pushing have taken place have been corrected by the addition of a full stop and a trailing space.---
 
-Fixed issue when placing an again command on the same line as the command to be repeated, e.g., TAKE PEN. G, could cause a stack overflow (because the entire line could be reparsed, leading to an unending series of AGAIN commands being attempted). In such cases the AGAIN command is now removed from the input line before it is reparsed.
 ---
+Fixed issue when placing an again command on the same line as the command to be repeated, e.g., TAKE PEN. G, could cause a stack overflow (because the entire line could be reparsed, leading to an unending series of AGAIN commands being attempted). In such cases the AGAIN command is now removed from the input line before it is reparsed.---
 
+---
 Fixed bug that caused QueryTopics not to be listed in topic inventories if their names included parentheses (to indicate weak tokens); this bug was inadvertently introduced in version 2.1 in a fix related to matching regular expressions.
----
 
+---
 The notifyRemove() method on the Actor class has been corrected to checkRemove(). This fixes a bug that could occur when the game attempts to take an item in an the actor's possession via an implicit action.
----
 
+---
 Fixed bug in the objDetached precondition (brackets were missing from a foreach loop).
+
 ---
 
 Fixed bug with enumeration of subtopics when enumeration of topic suggestions is active.
+
 ---
 
 
