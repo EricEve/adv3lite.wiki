@@ -131,12 +131,13 @@ foyer: Room 'Foyer of the Opera House'
  *   provides as the default -- so this is a very simple definition: we don't
  *   need to customize any properties or methods at all.
  *
- *   (We could also use the Actor class, which is a child of Thing, but this is
- *   only relevant if the object is a non-player character, of which in this
- *   game there are none.)
+ *   We define the me object to be of the Player class, which identifies
+ *   it as the initial player object in this game. Each game should contain
+ *   only object of this class, even if the player character changes later
+ *   in the game (which it doesn't in this one).
  */
 
-+ me: Thing    
++ me: Player   
     isFixed = true       
     person = 2  // change to 1 for a first-person game
     contType = Carrier    
