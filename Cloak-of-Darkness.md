@@ -2,7 +2,7 @@
 
 ## adv3Lite Version
 
-```tads3
+```c
 #charset "us-ascii"
 
 #include <tads.h>
@@ -558,7 +558,7 @@ modify Thing
 
 For comparison, here's the adv3 version of the same game:
 
-```
+```c
 #charset "us-ascii"
 
 /*
