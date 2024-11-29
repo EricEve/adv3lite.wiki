@@ -1,4 +1,4 @@
-[Cloak of Darkness](https://www.ifwiki.org/Cloak_of_Darkness#Notable_Features) is a very simple game that's the Interactive Fiction of a "Hello World" program that's intended to allow comparison of its implementation in different authoring systems. Below is given the annotated source code of an implementation of "Cloak of Darkness" in TADS 3/adv3Lite, which gives some flavour of how the adv3Lite library can be used. For comparison, the adv3 version is given [below](#adv3_version).
+[Cloak of Darkness](https://www.ifwiki.org/Cloak_of_Darkness#Notable_Features) is a very simple game that's the Interactive Fiction of a "Hello World" program that's intended to allow comparison of its implementation in different authoring systems. Below is given the annotated source code of an implementation of "Cloak of Darkness" in TADS 3/adv3Lite, which gives some flavour of how the adv3Lite library can be used. For comparison, the adv3 version is given [below](#adv3-version).
 
 ## adv3Lite Version
 
