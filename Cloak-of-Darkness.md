@@ -2,7 +2,7 @@
 
 ## adv3Lite Version
 
-```c
+```tads3
 #charset "us-ascii"
 
 #include <tads.h>
