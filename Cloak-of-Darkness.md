@@ -552,7 +552,7 @@ modify Thing
 ***
 
 
-## adv3Version
+## adv3 Version
 
 For comparison, here's the adv3 version of the same game:
 
