@@ -2,7 +2,7 @@
 
 ## adv3Lite Version
 
-```c#
+```c
 #charset "us-ascii"
 
 #include <tads.h>
