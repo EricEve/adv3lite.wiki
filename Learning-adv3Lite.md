@@ -1,6 +1,6 @@
 # The Documentation Provided
 
-Adv3Lite comes with a substantial bundle of documentation, which may be broadly divided into two groups:
+Adv3Lite comes with a substantial bundle of [documentation](https://faroutscience.com/adv3lite_docs/index.htm), which may be broadly divided into two groups:
 
 Reference Documentation:
 
