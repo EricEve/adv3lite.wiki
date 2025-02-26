@@ -8,7 +8,7 @@ Added a facility to treat duplicate direct objects as a single direct object. Fo
 ---
 Examining an Actor (including the player character) now appends a listing of the actor's inventory, since it seems reasonable that this is something that would be noticed, and there might otherwise be no way in which the player might become aware of what NPCs are wearing or carrying. If the Actor being examined is not the player character, only the first-level contents will be listed (for example, if Sheila is carrying a bag, X SHEILA will report Sheila as carrying the bag but won't list the contents of the bag). This seems the most reasonable default in most cases. To suppress these inventory listings when an actor is examined, you can change contentsListedInExamine to nil, either on the Actor class or on individual actors.
 
-There are now ExpHelloTopic and ExpByeTopic classes, which can be used to define responses to explicit hellos and goodbyes only.These can be used in place of HelloTopic and ByeTopic in situations when you want an actor to respond to an explicit HELLO or BYE but you don't want greeting protocols to be triggered by other converational commands or other ways of ending a conversation, such as simply walking away.
+There are now **ExpHelloTopic** and **ExpByeTopic** classes, which can be used to define responses to explicit hellos and goodbyes only.These can be used in place of HelloTopic and ByeTopic in situations when you want an actor to respond to an explicit HELLO or BYE but you don't want greeting protocols to be triggered by other converational commands or other ways of ending a conversation, such as simply walking away.
 
 ---
 Previously, NodeEndCheck objects could be quite laborious to define, especially if more than a few are needed. Game code can now use or more of the new `sayBlockXXX` properties (`sayBlockBye`, `sayBlockLeave` and/or `sayBlockBoredom`) on a NodeEndCheck or a ConvNode object to define it more economically. The new property `nodeContinuationMsg` can similarly be defined on a ConvNode to display a node continuation message (as if defined on the topicResponse of a nodeContinuationTopic).
@@ -22,10 +22,10 @@ Added a `DefaultConvstayTopic` for use in conversation nodes. This automatically
 Three new macros, NCT, NEC and DCT can be used to abbreviate NodeContinuationTopic, NodeEndCheck and DefaultConvstayTopic respectively. These are provided for the convenience of game authors defining several or many ConvNodes to reduce the amount of typing involved, although some game authors may prefer the readability of the full names here.
 
 ---
-There is now an initiateConversation(state, str) method defined on Actor, ActorState and AgendaItem (the latter two just call the Actor method). This first triggers any ActorHelloTopic defined on the Actor's current ActorState (or on the Actor), then changes the ActorState to state (unless state is nil), and then outputs str (via a call to actorSay()). Additionally, actorSay() is now defined on ActorState as well as Actor and AgendaItem.
+There is now an `initiateConversation(state, str)` method defined on Actor, ActorState and AgendaItem (the latter two just call the Actor method). This first triggers any ActorHelloTopic defined on the Actor's current ActorState (or on the Actor), then changes the ActorState to state (unless state is nil), and then outputs str (via a call to actorSay()). Additionally, actorSay() is now defined on ActorState as well as Actor and AgendaItem.
 
 ---
-Actor now defines its checkAttackMsg property as nil (instead of setting it to cannotAttackMsg, inherited from Thing, as previously). The previous behaviour was liable to prove confusing to game authors who might otherwise wonder why HIT SOMEONE was being ruled out and why HitTopics weren't working as expected.
+Actor now defines its `checkAttackMsg` property as nil (instead of setting it to cannotAttackMsg, inherited from Thing, as previously). The previous behaviour was liable to prove confusing to game authors who might otherwise wonder why HIT SOMEONE was being ruled out and why HitTopics weren't working as expected.
 
 ---
 There is now a third format for inventory listing, called HYBRID, which players can activate by using the command INVENTORY HYBRID or INV HYBRID or I HYBRID. This describes what the player character is wearing in sentence format and then lists what the player character is carrying in TALL (columnar) format, e.g.:
@@ -44,7 +44,7 @@ You are carrying:
 The MenuLongTopicItem template has been amended to allow the menuContents field in the template to be defined as a double-quoted string as well as a single-quoted string.
 
 ---
-There is now a new Thing property contentsVisibleFrom(pov) which game code can use to determine whether an object's contents are visible from a remote location. This can be used, for example, to model a box lying on the ground, whose contents would probably not be visible from a distance.
+There is now a new Thing property `contentsVisibleFrom(pov)` which game code can use to determine whether an object's contents are visible from a remote location. This can be used, for example, to model a box lying on the ground, whose contents would probably not be visible from a distance.
 
 ---
 Added a Custom Banner extension (to facilitate dividing the display into multiple windows). This is identical to the existing adv3 extension of the same name with a couple of minor tweaks to make it work with adv3Lite.
@@ -53,7 +53,7 @@ Added a Custom Banner extension (to facilitate dividing the display into multipl
 Added a Thought Suggestions extension. This changes the behaviour of the THINK command so that it displays a list of suggested topics the player can THINK ABOUT (just as the TOPICS command displays a list of suggested conversational topics). The commands HYPER SUGGS and ENUM SUGGS will affect the list of suggested Thoughts in the same way as for conversational topics (respectively hyperlinking and numbering the suggestions).
 
 ---
-There is now a new framework for handling directional looking, in other words, that is commands in the form LOOK DIR, such as LOOK NORTH. Previously these were treated as equivalent to X _DIR,_ which meant an object was described if its vocab happened to contain a direction name (e.g. 'north fence'), but would otherwise result in the unhelpful message "You can't see any _dir_ here" (e.g., "You can't see any north here"). The library now defines a new LookDir action that handles directional looking commands if no object with vocab matching a direction is in scope, and responds with "There's no need to look in any particular direction in this game", unless the command is LOOK IN, in which case the player will be asked, "What do you want to look in?" The rationale is that discouraging players from issuing directional looking commands to which appropriate responses may have been only patchily implemented is better than confronting them with messages like "You can't see any northeast here", while also relieving game authors of the responsibility of defining responses to a whole load of directional looking commands that may add little or nothing to their game.
+There is now a new framework for handling directional looking, in other words, that is commands in the form LOOK _DIR_, such as LOOK NORTH. Previously these were treated as equivalent to X _DIR,_ which meant an object was described if its vocab happened to contain a direction name (e.g. 'north fence'), but would otherwise result in the unhelpful message "You can't see any _dir_ here" (e.g., "You can't see any north here"). The library now defines a new LookDir action that handles directional looking commands if no object with vocab matching a direction is in scope, and responds with "There's no need to look in any particular direction in this game", unless the command is LOOK IN, in which case the player will be asked, "What do you want to look in?" The rationale is that discouraging players from issuing directional looking commands to which appropriate responses may have been only patchily implemented is better than confronting them with messages like "You can't see any northeast here", while also relieving game authors of the responsibility of defining responses to a whole load of directional looking commands that may add little or nothing to their game.
 
 For more elaborate handling of directional looking commands, there is now also a new LookDir extension, which can be used to customize the response to LOOK _DIR_ without the need to resort to creating lots of objects with vocab containing direction names. The extension can also partly automate the responses to LOOK _DIR_ by constructing a response based on what's attached to the corresponding direction property in the current location (for example, if the east property points to a red door, LOOK EAST will tell a player that a red door lies that way).
 
@@ -61,35 +61,35 @@ For more elaborate handling of directional looking commands, there is now also a
 The DirState State has been tweaked to make all the direction names it might match weak tokens, so that commands referencing direction names alone (e.g., X NORTH) won't match on the direction name alone. This was done to facilitate the implementation of directional looking but is probably a worthwhile change in any case (previously X NORTH or LOOK NORTH would have caused the door or other connector to the north to be described even if the game author hadn't explicitly named it as the north door, which could be potentially confusing).
 
 ---
-The methods display(), displayAlt() and checkDisplay() have been moved from Thing to Object, thus making them available on Topic as well as Thing. This is principally to facilitate the THINK ABOUT changes below, but can now be used on any custom or object.
+The methods `display()`, `displayAlt()` and `checkDisplay()` have been moved from Thing to Object, thus making them available on Topic as well as Thing. This is principally to facilitate the THINK ABOUT changes below, but can now be used on any custom or object.
 
 Note that this creates a potential, if unlikely, clash with the display() method defined on the MenuItem class. To mitigate this potential problem, MenuItem.display() will now call BaseObject's version of display(prop) if it's called with a parameter. The new BaseObject class, from which MenuItem now inheritss, is defined simply as object to facilitate this (the compiler won't allow inherited Object or inherited TadsObject so this allows us to call inherited BaseObject(prop) instead).
 
-This means that it's safe to use a statement like display(&someOtherMethod) within, say, the menuContents() meethod of a MenuItem, although it would highly unwise to call display() in this context.
+This means that it's safe to use a statement like `display(&someOtherMethod)` within, say, the menuContents() meethod of a MenuItem, although it would highly unwise to call display() in this context.
 
 ---
-A Thing or a Topic may now defined a thinkDesc property. This will be used in response to a THINK ABOUT command if either (1) the game does not define a ThoughtManager object or (2)) the game does define a ThoughtManager object, there is a DefaultThought defined under the ThoughtManager, and no other Thought defined under the ThoughtManager matches the THINK ABOUT command. Note however, that defining a thinkDesc will not cause the relevant Thing or Topic to be listed by the new Thought Suggestions extension, which needs to work from Thought objects.
+A Thing or a Topic may now defined a **thinkDesc** property. This will be used in response to a THINK ABOUT command if either (1) the game does not define a ThoughtManager object or (2)) the game does define a ThoughtManager object, there is a DefaultThought defined under the ThoughtManager, and no other Thought defined under the ThoughtManager matches the THINK ABOUT command. Note however, that defining a thinkDesc will not cause the relevant Thing or Topic to be listed by the new Thought Suggestions extension, which needs to work from Thought objects.
 
 ---
-A couple of enhancements have been made to the handling of the THINK command. The display of the default response has now been separated out into a new sayDefaultThoughtMsg() and the new ruleBook property can be used to point to a RuleBook that provides different responses to THINK according to circumstances (to make use of this feature, the Rules extension must be included in your project). As an alternative to overriding the ruleBook property you can use the new ThinkRules class defined in the rules.t extension.
+A couple of enhancements have been made to the handling of the THINK command. The display of the default response has now been separated out into a new `sayDefaultThoughtMsg()` and the new ruleBook property can be used to point to a RuleBook that provides different responses to THINK according to circumstances (to make use of this feature, the Rules extension must be included in your project). As an alternative to overriding the ruleBook property you can use the new ThinkRules class defined in the rules.t extension.
 
 ---
 There is now an additional template for use with the Rules extension: Rule template @location? "follow";. This is intended to save typing when defining Rules that simply output text.
 
 ---
-The Distant class now defines its checkReach(actor) method to display its notImportantMsg (thereby blocking touching it). This is not strictly necessary, since touching a Distant is aready excluded, but it seems more logical. It also means that that testing obj.canReach(d), where d is a Distant object, now correctly returns nil.
+The Distant class now defines its `checkReach(actor)` method to display its notImportantMsg (thereby blocking touching it). This is not strictly necessary, since touching a Distant is aready excluded, but it seems more logical. It also means that that testing obj.canReach(d), where d is a Distant object, now correctly returns nil.
 
 ---
-The Scenery class now has a getObj(name) method to retrieve the associated decoration object (if any) whose name is name.
+The Scenery class now has a `getObj(name)` method to retrieve the associated decoration object (if any) whose name is _name_.
 
 ---
 Hitherto, if you used 'sp#act' to trigger a SpecialAction the command could only match a single direct object at a time (e.g., CROSS THE ROAD but not CROSS THE ROAD AND THE BRIDGE). If you want a SpecialAction that can apply to multiple direct objects (e.g. WATER THE CABBAGE AND THE LETTUCE) you can now do so by using 'sp#acts' in place of 'sp#act'.
 
 ---
-Added a new fc() method to the Object class that facilitates the execution of a piece of code in an embedded expression without the need to define a separate method for it; e.g. "<<cf({:myProp++})>>". With thanks to John Ziesler's TADBits post.
+Added a new fc() method to the Object class that facilitates the execution of a piece of code in an embedded expression without the need to define a separate method for it; e.g. * `"<<cf({:myProp++})>>"`. With thanks to John Ziesler's TADBits post.
 
 ---
-Added an unObject property to Unthing (again with thanks to John Ziesler's TADBits post), which can be used to point to the object the Unthing is standing in for when it's no longer present. The Unthing will then automatically take its name and vocab from it unObject. E.g.,
+Added an `unObject` property to Unthing (again with thanks to John Ziesler's TADBits post), which can be used to point to the object the Unthing is standing in for when it's no longer present. The Unthing will then automatically take its name and vocab from it unObject. E.g.,
 
 ```
 Unthing 
@@ -109,59 +109,59 @@ Unthing @sparrow
 Note that if we define the unObject property on an Unthing, we should not define its vocab property.
 
 ---
-The Thing class now has a canTouch(obj) method which simply returns the value of canReach(obj). Game code should continue to use canReach(), but canTouch() is supplied since some game authors (not least those froming from adv3) might suppose that this is correct name for the method.
+The Thing class now has a `canTouch(obj)` method which simply returns the value of `canReach(obj)`. Game code should continue to use canReach(), but canTouch() is supplied since some game authors (not least those froming from adv3) might suppose that this is correct name for the method.
 
 ---
-The Mentionable class now has a usedPluralToken() method that can be used to determine whether the player used any plural nouns (annotated in the vocab property with [pn]) in referring to the object in question. This is intended for use on ambiguously plural objects where game authors wish to vary the grammatical number of the response message according to whether the player referred to the object with a singular or a plural noun.
+The Mentionable class now has a **usedPluralToken() **method that can be used to determine whether the player used any plural nouns (annotated in the vocab property with [pn]) in referring to the object in question. This is intended for use on ambiguously plural objects where game authors wish to vary the grammatical number of the response message according to whether the player referred to the object with a singular or a plural noun.
 
 ---
-The PlugAttachable class now has a reportPlugAsAttach property which controls whether or not attaching dobj (the direct object, on which this property is defined) to iobj (the indirect object) is reported as plugging dobj into iobj (the default, which is also the existing behaviour) or as attaching the dobj to the iobj (which game authors may prefer under some circumstances).
+The PlugAttachable class now has a `reportPlugAsAttach` property which controls whether or not attaching dobj (the direct object, on which this property is defined) to iobj (the indirect object) is reported as plugging dobj into iobj (the default, which is also the existing behaviour) or as attaching the dobj to the iobj (which game authors may prefer under some circumstances).
 
 ---
-There is now an asExitListed() macro that does exactly the same as asExit() except that the exit it's defined on is also included in any list of exits. This is provided for cases in which you've defined a TravelConnector on one direction property and then want to use precisely the same TravelConnector on another while making it appear to be a different exit.
+There is now an **asExitListed() **macro that does exactly the same as `asExit()` except that the exit it's defined on is also included in any list of exits. This is provided for cases in which you've defined a TravelConnector on one direction property and then want to use precisely the same TravelConnector on another while making it appear to be a different exit.
 
 ---
-TravelConnector now has a new getApparentDestination(origin) for use by the exit lister. Normally this just returns the value of getDestination(origin), but game code can override it to return some other value, typically nil, to make it appear that an exit leads in an unvisited direction when in fact it simply leads back to the same location, or is part of a maze, or in some other situation where the game author might want to make a visited exit appear unvisited.
+TravelConnector now has a new `getApparentDestination(origin)` for use by the exit lister. Normally this just returns the value of getDestination(origin), but game code can override it to return some other value, typically nil, to make it appear that an exit leads in an unvisited direction when in fact it simply leads back to the same location, or is part of a maze, or in some other situation where the game author might want to make a visited exit appear unvisited.
 
 ---
-Examining a Room from a remote location now results in the display of its remoteDesc(pov), which is now defined on Room to be its desc by default. Game code can override remoteDest(pov) on rooms within a SenseRegion to provide a more appropriate descriptoin of a Room as viewed from a remote location. (Previously examining a Room caused it to be looked around from within regardless of whether the actor looking at it was in the Room or not).
+Examining a Room from a remote location now results in the display of its `remoteDesc(pov)`, which is now defined on Room to be its desc by default. Game code can override remoteDest(pov) on rooms within a SenseRegion to provide a more appropriate descriptoin of a Room as viewed from a remote location. (Previously examining a Room caused it to be looked around from within regardless of whether the actor looking at it was in the Room or not).
 
 ---
-The Dynamic Region extension now defines a new DynamicSenseRegion class which combines the functionality of SenseRegion and DynamicRegion. Previously the documentation of this extension advised game authors to achieve this by defining objects as DynamicRegion, SenseRegion, but this does't in fact work. The new DynamicSenseRegion class takes care of some additional housekeeping to ensure that sensory connections are properly adjusted when the kist of rooms it contains is adjusted.
+The Dynamic Region extension now defines a new **DynamicSenseRegion** class which combines the functionality of SenseRegion and DynamicRegion. Previously the documentation of this extension advised game authors to achieve this by defining objects as DynamicRegion, SenseRegion, but this does't in fact work. The new DynamicSenseRegion class takes care of some additional housekeeping to ensure that sensory connections are properly adjusted when the kist of rooms it contains is adjusted.
 
 ---
-The new Thing property useInteriorDesc can now be used to force nested room object (such as Booth or Platform) to use its own interiorDesc property rather than that of its enclosing room (in reponse to a LOOK command) even when the actor can see out to the enclosing room (when normally the enclosing room's interiorDesc would be used).
+The new Thing property `useInteriorDesc` can now be used to force nested room object (such as Booth or Platform) to use its own interiorDesc property rather than that of its enclosing room (in reponse to a LOOK command) even when the actor can see out to the enclosing room (when normally the enclosing room's interiorDesc would be used).
 
 ---
-Thing now has a miscListSuffix property and getMiscListSuffix(pov) method, which can be used to customize the suffix (the piece of text that comes at the end) of a miscellaneous item listing in a room description (miscellaneous items are those - normally portable - items that are located directly in the room). The default suffix is just 'here' (as in "You see a black bag, a old stick, and a red ball here."). These additions make it easier to change the 'here' to something more descriptive (such as 'lying on the ground') or more appropriate (such as 'out in the garden' when the items directly in the garden Room are being listed from the perspective of an actor in a greenhouse implemented as a Booth).
+Thing now has a `miscListSuffix` property and `getMiscListSuffix(pov)` method, which can be used to customize the suffix (the piece of text that comes at the end) of a miscellaneous item listing in a room description (miscellaneous items are those - normally portable - items that are located directly in the room). The default suffix is just 'here' (as in "You see a black bag, a old stick, and a red ball here."). These additions make it easier to change the 'here' to something more descriptive (such as 'lying on the ground') or more appropriate (such as 'out in the garden' when the items directly in the garden Room are being listed from the perspective of an actor in a greenhouse implemented as a Booth).
 
 ---
-The Thing property remoteObjInName(pov) has been moved from senseRegion.t to thing.t and is now used by the standard lookContentsLister. This is to allow game code to customize how containers of objects located in other objects, particular nested room objects, are shown in room descriptions. For example, if a shelf is fixed inside a greenhouse implemented as a Booth in a garden room, you might want the items resting on the shelf to be listed as being 'on the shelf' when the player character is inside the greenhouse but 'on the shelf in the greenhouse' otherwise, which you could now achieve by defining the shelf's remoteObjInName method as remoteObjInName(pov) { return pov.isIn(location) ? objInName : objInName + ' ' + location.objInName; }.
+The Thing property `remoteObjInName(pov)` has been moved from senseRegion.t to thing.t and is now used by the standard lookContentsLister. This is to allow game code to customize how containers of objects located in other objects, particular nested room objects, are shown in room descriptions. For example, if a shelf is fixed inside a greenhouse implemented as a Booth in a garden room, you might want the items resting on the shelf to be listed as being 'on the shelf' when the player character is inside the greenhouse but 'on the shelf in the greenhouse' otherwise, which you could now achieve by defining the shelf's remoteObjInName method as `remoteObjInName(pov) { return pov.isIn(location) ? objInName : objInName + ' ' + location.objInName; }`.
 
 ---
-The Thing class now has allowReachIn(obj) and autoGetInToReach properties, corresponding to the existing allowReachOut(obj) and autoGetOutToReach. The new properties allow game authors to define what happens when an actor outside a nested room attempts to reach an object located inside that nested room.
+The Thing class now has `allowReachIn(obj)` and `autoGetInToReach` properties, corresponding to the existing `allowReachOut(obj)` and `autoGetOutToReach`. The new properties allow game authors to define what happens when an actor outside a nested room attempts to reach an object located inside that nested room.
 
 ---
-The new actorOutOfSubNested PreCondition has been added to the GetOff and GetOutOf actions to ensure that an actor is out of any enclosed nested rooms before exiting the enclosing nested room (for example, that the actor is out of a Booth situated on a Platform before getting off the Platform).
+The new `actorOutOfSubNested` PreCondition has been added to the GetOff and GetOutOf actions to ensure that an actor is out of any enclosed nested rooms before exiting the enclosing nested room (for example, that the actor is out of a Booth situated on a Platform before getting off the Platform).
 
 ---
-There has been a substantial reworking of QDefaults.reachProblemCheck(a, b) and some associated ReachProblem classes in support of the above two changes and to improve the flow of related implicit actions. This is almost entirely behind the scenes from the perspective of game authors, but in addition to ensuring the allowReachIn/Out(obj) and autoGetIn/OutToReach properties work as they should, it also results in a small change to the handling of attempts to reach an object inside a closed openable transparent container. In previous versions of adv3Lite this would have resulted in a TAKE WIDGET command being met with "You can't reach the widget through the whatever." Now, however, the library will first attempt an implicit action to open the whatever and will allow the main action to go ahead if attempting to open the container renders its contents accessible to the actor.
+There has been a substantial reworking of `QDefaults.reachProblemCheck(a, b)` and some associated ReachProblem classes in support of the above two changes and to improve the flow of related implicit actions. This is almost entirely behind the scenes from the perspective of game authors, but in addition to ensuring the `allowReachIn/Out(obj)` and `autoGetIn/OutToReach` properties work as they should, it also results in a small change to the handling of attempts to reach an object inside a closed openable transparent container. In previous versions of adv3Lite this would have resulted in a TAKE WIDGET command being met with "You can't reach the widget through the whatever." Now, however, the library will first attempt an implicit action to open the whatever and will allow the main action to go ahead if attempting to open the container renders its contents accessible to the actor.
 
-Previously the touchObj PreCondition made no attempt to remedy the situation if the object in question could not be reached. ReachProblemBlocker has now been changed so that if the object that needs to be reached is inside a closed openable container, an attempt will be made to open the container to allow the action to proceed (for this to take place the container in question would also need to be transparent or else the target object wouldn't be in scope).
-
----
-The ActorTopicEntry class now has a mayAddSubtopics propety, which can be used to determine which message to use when its subtopics have all had their curiosity satisified. When mayAddSubtopics is nil (the default), the message is now "You have no more to discuss on that topic." This may be misleading if more subtopics could become available later, in which case you could override mayAddSubtopics to true on the master topic, which would change the previous message to "You have nothing to discuss on that topic just now."
+Previously the **touchObj** PreCondition made no attempt to remedy the situation if the object in question could not be reached. ReachProblemBlocker has now been changed so that if the object that needs to be reached is inside a closed openable container, an attempt will be made to open the container to allow the action to proceed (for this to take place the container in question would also need to be transparent or else the target object wouldn't be in scope).
 
 ---
-The askMissingObject() function now has an optional third parameter: askMissingObject(action, role, findBest = true). If findBest is true, the function attempts to find the best matching object for action in role and only prompts the player to supply one if it can't find a best match (this is the existing behaviour). If findBest is nil then the player will be prompted to supply the missing object regardless, which may sometimes be preferable (as in the change to TravelConnector noted immediately below). There is now an addition set of macros to use askMissingObj() with a nil findBest: askForDobjX(action), askForIobjX(action), and askForAobjX(action) (you can think of the X as indicating eXplicit).
+The ActorTopicEntry class now has a **mayAddSubtopics** propety, which can be used to determine which message to use when its subtopics have all had their curiosity satisified. When mayAddSubtopics is nil (the default), the message is now "You have no more to discuss on that topic." This may be misleading if more subtopics could become available later, in which case you could override `mayAddSubtopics` to true on the master topic, which would change the previous message to "You have nothing to discuss on that topic just now."
 
 ---
-There is now a new AskConnector class which defines an options property for use when travelling in a given direction could lead more than one way (e.g., because there's more than one door or passage to the east). If the options property is defined, then instead of carrying out travel directly, the AskConnector will list the options available and ask the player to choose. Once the player has chosen the AskConnector will then execute the action defined on its travelAction property (which defaults to TravelVia) on whichever object the player chose. Player Character pathfinding should work seemlessly through AskConnectors, and where a GOTO/CONTINUE command takes the player character through an AskConnector the player will not be asked which option to choose (the AskConnector should automatically choose the one leading to the desired destination in this case).
+The **askMissingObject() **function now has an optional third parameter: `askMissingObject(action, role, findBest = true)`. If findBest is true, the function attempts to find the best matching object for action in role and only prompts the player to supply one if it can't find a best match (this is the existing behaviour). If findBest is nil then the player will be prompted to supply the missing object regardless, which may sometimes be preferable (as in the change to TravelConnector noted immediately below). There is now an addition set of macros to use `askMissingObj()` with a nil findBest: `askForDobjX(action)`, `askForIobjX(action)`, and `askForAobjX(action)` (you can think of the X as indicating eXplicit).
 
 ---
-There is now a new gameMain option property briefGoTo. This is similar to fastGoTo, which removes the need for players to use the CONTINUE command at each step along the way following a GO TO command, but also suppresses the room descriptions of the intervening rooms along the way. Game authors can set the initial values of fastGoTo or briefGoTo but these can also be set and unset by players using the new GOTO MODE command (GOTO MODE FAST, GOTO MODE BRIEF or GOTO MODE CONTINUE).
+There is now a new **AskConnector** class which defines an options property for use when travelling in a given direction could lead more than one way (e.g., because there's more than one door or passage to the east). If the options property is defined, then instead of carrying out travel directly, the AskConnector will list the options available and ask the player to choose. Once the player has chosen the AskConnector will then execute the action defined on its travelAction property (which defaults to TravelVia) on whichever object the player chose. Player Character pathfinding should work seemlessly through AskConnectors, and where a GOTO/CONTINUE command takes the player character through an AskConnector the player will not be asked which option to choose (the AskConnector should automatically choose the one leading to the desired destination in this case).
 
-A potential problem with the brief and fast GOTO modes is that they can bypass many of the side-effects of travel. So, for example, a journey that would have taken three turns using GOTO/CONTINUE or directional commands would take only a single turn in fast or brief mode. This in turn would impact the working of any active Fuses and Daemons along with eny other turn-related event code. It would also bypass most of the beforeAction and afterAction processing of objects encountered along the way, so that, for example, an object whose beforeAction() might have interrupted the player character's travel or triggered some other important interraction along the way could simply be ignored if past in fast or brief mode. To guard agains this the library sets Continue.turnPerStep to true. This advances of the turn count along each step of the way along with the execution of other before action and after action processing. There may be a slight BACKWARD INCOMPATIBILITY here, but game authors who prefer the previous behaviour can change Continue.turnsPerStep to nil.
+---
+There is now a new gameMain option property **briefGoTo**. This is similar to `fastGoTo`, which removes the need for players to use the CONTINUE command at each step along the way following a GO TO command, but also suppresses the room descriptions of the intervening rooms along the way. Game authors can set the initial values of fastGoTo or briefGoTo but these can also be set and unset by players using the new GOTO MODE command (GOTO MODE FAST, GOTO MODE BRIEF or GOTO MODE CONTINUE).
+
+A potential problem with the brief and fast GOTO modes is that they can bypass many of the side-effects of travel. So, for example, a journey that would have taken three turns using GOTO/CONTINUE or directional commands would take only a single turn in fast or brief mode. This in turn would impact the working of any active Fuses and Daemons along with eny other turn-related event code. It would also bypass most of the beforeAction and afterAction processing of objects encountered along the way, so that, for example, an object whose beforeAction() might have interrupted the player character's travel or triggered some other important interaction along the way could simply be ignored if past in fast or brief mode. To guard agains this the library sets `Continue.turnPerStep` to true. This advances of the turn count along each step of the way along with the execution of other before action and after action processing. There may be a slight BACKWARD INCOMPATIBILITY here, but game authors who prefer the previous behaviour can change Continue.turnsPerStep to nil.
 
 ---
 As a minor tweak to pathfinding, the verify logical rank of a Room for a GO TO command is now 120, so that the parser will prefer a room to a similarly-named object, e.g., the study to the study door.
@@ -170,49 +170,49 @@ As a minor tweak to pathfinding, the verify logical rank of a Room for a GO TO c
 Using LOOK IN or SEARCH on an Enterable is now treated as equivalent to ENTERing it. This is surely preferable to the previous behaviour, which resulted in LOOK IN WHATEVER (when WHATEVER is an Enterable) generating the reply 'You find nothing of interest in the whatever', without the player character taking any action to find out what lies within.
 
 ---
-The Room method getConnector(prop) can now take a Direction (e.g. northDir) object as its argument as well as a direction property (e.g. &north);
+The Room method `getConnector(prop)` can now take a Direction (e.g. northDir) object as its argument as well as a direction property (e.g. &north);
 
 ---
-Added a decimalStr() function that allows an integer value to be displayed as a value including a decimal point, e.g., decimalStr(123) = '1.23" and decimalStr(-1234,1) = '-123.4'. This may be useful, for example, in handling monetary values without needing to use BigNumbers.
+Added a `decimalStr()` function that allows an integer value to be displayed as a value including a decimal point, e.g., `decimalStr(123`) = '1.23" and `decimalStr(-1234,1)` = '-123.4'. This may be useful, for example, in handling monetary values without needing to use BigNumbers.
 
 ---
-Added a showPreformatted(lst) to facilitate the display of preformatted text (such as ASCII diagrams).
+Added a `showPreformatted(lst)` to facilitate the display of preformatted text (such as ASCII diagrams).
 
 ---
 Added a template for the CustomMessages class.
 
 ---
-Game code can now use the embedded expression <<the list of lst>> to display a list of every item in lst using its theName.
+Game code can now use the embedded expression `<<the list of lst>>` to display a list of every item in lst using its theName.
 
 ---
-In addition to using <q>...</q> to output smart quotes that alternate between double and single typographical quote marks, you can now also use <sq>...</sq> and/or <dq>...</dq> to force the output of single or double typographical quote marks respectively.
+In addition to using `<q>...</q> `to output smart quotes that alternate between double and single typographical quote marks, you can now also use `<sq>...</sq>` and/or `<dq>...</dq>` to force the output of single or double typographical quote marks respectively.
 
 ---
 Made a few minor tweaks (new dispenserName and exhaustedName properties) to the DispensingCollective class in the Collective collection to better handle certain complex situations.
 
 ---
-The debugging EVAL command now uses Compiler.compile() rather than Compiler.eval(). The functionality is unchanged, but this change to the code circumvents problems that have reported with Compiler.eval() in FrobTADS.
+The debugging EVAL command now uses `Compiler.compile()` rather than `Compiler.eval()`. The functionality is unchanged, but this change to the code circumvents problems that have reported with Compiler.eval() in FrobTADS.
 
 ---
 The documentation now includes a set of example games illustrating verious aspects of the library in both adv3Lite and sdv3 (the same games in each, allowing implementations in the two libraries to be compared.
 
 ---
-The TADS 3 System Manual and TADS 3 Technical Manual are now included in the adv3Lite documentation. This should make it easier for game authors to access them offline and for future adv3Lite documentation updates to link into the System Manual and Technical Manual. The Technical Manual supplied here has been adapted for use with adv3Lite.
+The _TADS 3 System Manual_ and _TADS 3 Technical Manual_ are now included in the adv3Lite documentation. This should make it easier for game authors to access them offline and for future adv3Lite documentation updates to link into the System Manual and Technical Manual. The Technical Manual supplied here has been adapted for use with adv3Lite.
 
 ---
 The SubComponent class has been reworked to make it function more reliably when a SubComponent is an enterable container (usually a Booth). This fixes problems concerning which object (the SubComponent or the Thing it's standing in for) the parser takes the player to be referring to whem the player character is inside the containing SubComponent. It also allows SubComponents to be defined as separate objects should game authors so wish (with thanks to Daniel Fox Franke for providing the code for the fix).
 
 ---
-Added containerInteriorVisible and containerInteriorAccessible preconditions for use with the LOOK IN and PUT IN commands respectively. These behaves exactly the same as containerOpen except that no attempt is made to open the container if it is transparent or the actor is inside it (in the first case) or just if the actor is inside it (in the second).
+Added `containerInteriorVisible` and `containerInteriorAccessible` preconditions for use with the LOOK IN and PUT IN commands respectively. These behaves exactly the same as containerOpen except that no attempt is made to open the container if it is transparent or the actor is inside it (in the first case) or just if the actor is inside it (in the second).
 
 ---
-Added two new methods to TadsObject, copyMethod(obj, prop, newProp?) and moveMethod(obj, prop, newProp?), which copy or move a property or method (prop) from the self object to obj renaming it as newProp on obj if the newProp parameter is supplied. This was added to facilitate the changed to ConvNode noted above, but may have wider application.
+Added two new methods to TadsObject, `copyMethod(obj, prop, newProp?)` and `moveMethod(obj, prop, newProp?)`, which copy or move a property or method (prop) from the self object to obj renaming it as newProp on obj if the newProp parameter is supplied. This was added to facilitate the changed to ConvNode noted above, but may have wider application.
 
 ---
-Added vPhrase() methods to the TAction and TIAction classes to facilitate the customizing of implicit action reports.
+Added `vPhrase()` methods to the TAction and TIAction classes to facilitate the customizing of implicit action reports.
 
 ---
-Added capability to handle (parts of) TIActions with Multimethods. You enable multimethod handling on a TIAction using the MMTIA(actioname) macro. e.g. MMTIA(PutIn) and then you can write multimethods like:
+Added capability to handle (parts of) TIActions with **Multimethods.** You enable multimethod handling on a TIAction using the MMTIA(actioname) macro. e.g. MMTIA(PutIn) and then you can write multimethods like:
 
 ```
    verifyPutIn(Thing dobj, Container iobj, tvo) //tvo is a macro that must be present to allow use of illogical() etc.
@@ -236,7 +236,7 @@ Added capability to handle (parts of) TIActions with Multimethods. You enable mu
 The code written in such multimethods runs in addition to the normal handling in the dobjFor() and iobjFor() blocks unless the action-handling multimethods use the macro skip.
 
 ---
-You can now set openStatusReportable on an openable container to UsePronoun to have examining it report "It's open and contains..." rather than "The whatever is open and contains..." Since this introduction to listing an open container's contents immediately follows its ordinary description, using the pronoun here may often read better.
+You can now set `openStatusReportable` on an openable container to `UsePronoun` to have examining it report "It's open and contains..." rather than "The whatever is open and contains..." Since this introduction to listing an open container's contents immediately follows its ordinary description, using the pronoun here may often read better.
 
 ---
 The Tips system available in adv3 has now been added to adv3Lite. This is a little similar to Extra Hints but works differently and is aimed at giving general advice about using IF commands rather than specific nudges for specific games.
@@ -254,13 +254,13 @@ To accommodate these changes the macro that used to convert touchDesc into feelD
 Message substitution parameters for verb forms (e.g. {is} or force{s/d}} can now be followed by an exclamation mark (e.g. {is!} or force{s/d!}} to prevent them from switching tense with the rest of the game, which may be useful if, for example, the substitution occurs in the context of quoted speech. For a fuller explanation, see the article on Writing a Game in the Past Tense in the Technical Manual)
 
 ---
-It is now possible to define Actors (and indeed any Thing) as being gender-neutral, either by setting their isGenderNeutral property to true or by putting 'them!' in the pronouns section of the vocab property (the exclamation mark is used to distinguish the plural 'them' from the gender-neutral 'them'). This allows game authors to write texts with message substitution parameters like "{The subj ali} {is} standing here. {He ali} {is} currently staring out through the window. " which will expand to "Ali is standing here. They are currently staring out through the window. "
+It is now possible to define Actors (and indeed any Thing) as being **gender-neutral**, either by setting their `isGenderNeutral` property to true or by putting `'them!' `in the pronouns section of the vocab property (the exclamation mark is used to distinguish the plural 'them' from the gender-neutral 'them'). This allows game authors to write texts with message substitution parameters like "{The subj ali} {is} standing here. {He ali} {is} currently staring out through the window. " which will expand to "Ali is standing here. They are currently staring out through the window. "
 
 ---
-Some changes have been made to both TravelAction and TravelConnector to better handle situations when an actor needs to be in a particular location (on a chair, say) to reach a particular exit (such as a hatch high up one wall). TravelerConnectors (such as a Door or DSDoor representing the high-up hatch) can now define a stagingLocations property; if this property is defined on a TravelConnector the traveler must be in one of them before traversing the connector will be allowed. This feature is explained more fully in the article on Using Nested Rooms as Staging Locations in the Technical Manual.
+Some changes have been made to both TravelAction and TravelConnector to better handle situations when an actor needs to be in a particular location (on a chair, say) to reach a particular exit (such as a hatch high up one wall). TravelerConnectors (such as a Door or DSDoor representing the high-up hatch) can now define a `stagingLocations` property; if this property is defined on a TravelConnector the traveler must be in one of them before traversing the connector will be allowed. This feature is explained more fully in the article on Using Nested Rooms as Staging Locations in the Technical Manual.
 
 ---
-TravelConnector now conversely defines an exitLocation(dest) method. This allows game code to specify a nested room within dest that someone travelling via the TravelConnector ends up in or on upon entering dest. If exitLocation(dest) returns something that isn't in the destination room, it will simply be ignored.
+TravelConnector now conversely defines an `exitLocation(dest)` method. This allows game code to specify a nested room within dest that someone travelling via the TravelConnector ends up in or on upon entering dest. If exitLocation(dest) returns something that isn't in the destination room, it will simply be ignored.
 
 ---
 Some enhancements have been made to the Postures extension, mainly to ensure that an actor is standing before attempting travel.
@@ -269,7 +269,7 @@ Some enhancements have been made to the Postures extension, mainly to ensure tha
 illogicalAlready() has been given a slightly higher logical rank than illogicalNow () (45 as opposed to 40). This distinguishes the two where before they were effectively synonymous. Something that's illogicalAlready wouldn't be such a bad fit to a command, since it suggests that the action is in principle an appropriate one for the object (e.g. opening a door make sense it principle, it's not a possible action if the door is already open).
 
 ---
-The plain-vanilla sayActorArriving(fromLoc) method has been enhanced so that, if it can, it now mentions which direction the actor has just arrived from, e.g. "Bob arrives from the north" rather than the previous "Bob arrives in the area." To facilitate this a new arrivalName property (e.g., 'from the north') has been added to the Direction class.
+The plain-vanilla `sayActorArriving(fromLoc)` method has been enhanced so that, if it can, it now mentions which direction the actor has just arrived from, e.g. "Bob arrives from the north" rather than the previous "Bob arrives in the area." To facilitate this a new arrivalName property (e.g., 'from the north') has been added to the Direction class.
 
 ---
 Fixed (and where necessary created) a number of VerbRules to better handle incomplete commands like JUMP OVER (to avoid responses like "You see no over here").
@@ -305,10 +305,10 @@ Fixed bug in seekPreParser that changed 'look for', 'search for' and the like in
 Fixed bug in Thing.listSubcontentsOf() that resulted in items being omitted from room descriptions if they were located in something unlisted located in something else unlisted.
 
 ---
-Fixed bug in Actor.startFollowing() that was starting the followDaemon a turn too late (with occasional wayward effects on the description of the follower's actions),
+Fixed bug in `Actor.startFollowing()` that was starting the followDaemon a turn too late (with occasional wayward effects on the description of the follower's actions),
 
 ---
-Fixed bug in Actor.followDaemon() that caused a following actor to ignore (or appear to ignore) travel barriers. Now if a travel barrier lets the player character through but not the following actor, the following actor is left where they are and stops trying to follow the player character.
+Fixed bug in `Actor.followDaemon()` that caused a following actor to ignore (or appear to ignore) travel barriers. Now if a travel barrier lets the player character through but not the following actor, the following actor is left where they are and stops trying to follow the player character.
 
 ---
 Fixed bug on Door that caused no message to be displayed if an implicit action was needed to open the door to allow directional travel but opening the door was given a dangerous or nonObvious verify result.
@@ -317,7 +317,7 @@ Fixed bug on Door that caused no message to be displayed if an implicit action w
 Fixed bug that could allow text from a NodeContinuationTopic to display just after the player ended a conversation by leaving the current interlocutor's location.
 
 ---
-Fixed bug in ScopeList.find() that could cause a run-time error if it was called after ScopeList.close()
+Fixed bug in `ScopeList.find()` that could cause a run-time error if it was called after `ScopeList.close()`.
 
 ---
 Fixed bugs with canSee(a,b) method on QDefaults and QSenseRegion and canHear(a,b) and canSmell(a,b) on QSenseRegion. These principally related to not being able to see, hear or smell a Booth from inside the Booth when it was closed.
