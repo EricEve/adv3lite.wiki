@@ -39,6 +39,7 @@ You are carrying:
         a red marble
     a long black stick
 ```
+
 ---
 The MenuLongTopicItem template has been amended to allow the menuContents field in the template to be defined as a double-quoted string as well as a single-quoted string.
 
