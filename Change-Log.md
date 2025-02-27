@@ -338,8 +338,9 @@ Corrected typo in okayPushIntoMsg.
 Fixed bug in JumpOver that generated the response "You can hardly jump over yourself" when the actor was attempting to jumo over something else.
 
 ---
+Fixed bug in preinitialization of ConvNodes (by ensuring that ActorStates are preinitialized first).
 
-
+---
 
 # Version 2.1.1 (04-Sept-2024)
 
