@@ -86,10 +86,10 @@ The Scenery class now has a `getObj(name)` method to retrieve the associated dec
 Hitherto, if you used 'sp#act' to trigger a SpecialAction the command could only match a single direct object at a time (e.g., CROSS THE ROAD but not CROSS THE ROAD AND THE BRIDGE). If you want a SpecialAction that can apply to multiple direct objects (e.g. WATER THE CABBAGE AND THE LETTUCE) you can now do so by using 'sp#acts' in place of 'sp#act'.
 
 ---
-Added a new fc() method to the Object class that facilitates the execution of a piece of code in an embedded expression without the need to define a separate method for it; e.g. * `"<<cf({:myProp++})>>"`. With thanks to John Ziesler's TADBits post.
+Added a new fc() method to the Object class that facilitates the execution of a piece of code in an embedded expression without the need to define a separate method for it; e.g. * `"<<cf({:myProp++})>>"`. With thanks to John Ziegler's TADBits post.
 
 ---
-Added an `unObject` property to Unthing (again with thanks to John Ziesler's TADBits post), which can be used to point to the object the Unthing is standing in for when it's no longer present. The Unthing will then automatically take its name and vocab from it unObject. E.g.,
+Added an `unObject` property to Unthing (again with thanks to John Ziegler's TADBits post), which can be used to point to the object the Unthing is standing in for when it's no longer present. The Unthing will then automatically take its name and vocab from it unObject. E.g.,
 
 ```
 Unthing 
