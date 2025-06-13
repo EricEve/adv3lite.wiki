@@ -1,4 +1,4 @@
-#Version 2.2.1 (13-Jun-2025)
+Version 2.2.1 (13-Jun-2025)
 
 Added a scriptedTravelTo(dest) method to the Actor class to send an NPC on a path to a predetermined destination or along a defined route.
 
