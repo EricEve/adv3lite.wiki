@@ -1,4 +1,4 @@
-Version 2.2.1 (13-Jun-2025)
+# Version 2.2.1 (13-Jun-2025)
 
 Added a scriptedTravelTo(dest) method to the Actor class to send an NPC on a path to a predetermined destination or along a defined route.
 
@@ -26,7 +26,8 @@ The VerbRule for the Read command now only allows a single direct object (READ R
 modify VerbRule(Read)`
     `'read' multiDobj`
     `:`
-`;```
+;
+```
 
 ---
 Added two new message subsitution parameters, {there} and {therepl} for use in sentences or clauses that begin with 'there'; for example, "{There}{\'s} no one {here}, and {therepl} {is} no people {here}.<.p>"; would expand to "There's no one here, and there are no people here" in the present tense and "There was no one there and there were no people there" in the past tense.
