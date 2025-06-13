@@ -1,3 +1,78 @@
+#Version 2.2.1 (13-Jun-2025)
+
+Added a scriptedTravelTo(dest) method to the Actor class to send an NPC on a path to a predetermined destination or along a defined route.
+
+---
+Game code can now define a sayBlockActor property on a NodeEndCheck or ConvNode object. This works the same way as the other sayBlockXXX properties, but can be used to stop an NPC for ending the conversation for reasons of its own, such as leaving the location to continue scripted travel.
+
+---
+The previously redundant Thing listWith property can now be used to assign items to one or more ListGroups so that they can be grouped together in any listing of miscellaneous items (for a room description, contents listing or inventory listing).
+
+---
+The explicit EXITS command now lists known destinations along with the directions that lead to them. If you'd rather the destinations weren't displayed you can override explicitExitList.showDestNames to nil.
+
+---
+The Scene class now defines a preAction(lst) method that can be used in the case as the similarly named property on Actor. but which is only called on currently active Scenes. This may be useful, for example, when implementing Scenes in which the player character is tied up or otherwise incapacitated, to rule out all but a handful of actions before the Doer phase.
+
+---
+The Scene class also now defines an isActive property for use an as read-only synonym of isHappening. This is to allow game code that inadvertently uses isActive to test whether a Scene is currently happening (on analogy with the isActive property of various other adv3Lite objects) to work as expected.---
+There is now a new ConsultTopic Suggestions extension which allows game code to generate a list of suggested topics that can be looked up in a Consultable.
+
+---
+The VerbRule for the Read command now only allows a single direct object (READ RED BOOK but not READ BOOKS). This change was prompted by potential problems caused for the new ConsultTopic Suggestions extension by allowing READ to take multiple directed objects, but it also seems a better default to allow the player (character) to read only one thing at a time. Game code that wants to restore the previous behaviour can do so by including the following:
+
+
+```
+modify VerbRule(Read)`
+    `'read' multiDobj`
+    `:`
+`;```
+
+---
+Added two new message subsitution parameters, {there} and {therepl} for use in sentences or clauses that begin with 'there'; for example, "{There}{\'s} no one {here}, and {therepl} {is} no people {here}.<.p>"; would expand to "There's no one here, and there are no people here" in the present tense and "There was no one there and there were no people there" in the past tense.
+
+---
+The lookdir extension now defines a new Room method introLookDirDesc(dir), which can be used to customize the text preceeding the output of a lookDirDesc defined on a TravelConnector.
+
+---
+The Doff Action now defines getAll() such that DOFF ALL will now apply only to items being worn by the actor.
+
+---
+The endConversation() method on the Actor class now resets the list of enumerated topics. This avoids the list being carried over into situations where it's no longer appropriate (so that entering a number won't trigger a converational command directed at an actor the player character is no longer talking to).
+
+---
+The adv3Lite documentation now includes the TADS 3 and HTML TADS change logs for ease of reference for adv3Lite users. These can be accessed via the adv3Lite version of the System Manual.
+
+---
+Fixed problem with the announcement of the parser's choice of Consultable in response to an incomplete LOOK UP command (e.g., LOOK UP CARROTS) so that it now reads '(in the whatever') instead of just '(the whatever)'.
+
+---
+Fixed a number of issues to do with the interaction of travel and postures (largely only relevant when using the postures.t extension).
+
+---
+Fixed a run-time error that could occur when directly displaying a list, e.g., "<<[1,2,3]>>".
+
+---
+Fixed a run-time error that could result from listing suggested topics before the first command is entered.
+
+---
+Fixed bug that was suppressing the use of the typographicalOutputFilter.
+
+---
+Fixed minor UnlistedProxyConnector bug so that an UnlistedProxyConnector's getApparentDestination() method now returns the same value as the connector it's a proxy for.
+
+---
+Fixed bugs that could cause run-time errors in the describeView() method in the LookDir extension.
+
+---
+Fixes bug that could cause spurious disambiguation prompts when an object has more than two SubComponents.
+
+---
+Fixed typo in VerbRule(ConsultAboutVague).
+
+---
+
+
 # Version 2.2 (01-Mar-2025)
 
 Added a StringPreParser to strip out any punctuation from the start of a command line (where it is unlikely to be valid). This prevents the run-time errors that might result from entering a command such as ,I.
