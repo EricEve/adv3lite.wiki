@@ -135,7 +135,6 @@ There is now a SpecialTravelAction class which can be used to define special, no
 ```
 DefSpecialTravel(Xyzzy, &xyzzy, 'xyzzy') darkTravelAllowed = true;
 DefSpecialTravel(Plugh, &plugh, 'plugh') darkTravelAllowed  = true;
-```
 
 insideBuilding: IndoorRoom 'Inside the Building'
     "{I} {am} inside the building, a well house for a large spring. " 
