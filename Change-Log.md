@@ -1,3 +1,352 @@
+# Version 2.2.2 (08-December-2025)
+
+The VERSION command can now be abbreviated to VER.
+
+---
+It is now possible to track the room location history of a Thing. This is probably most useful on Actors but can be used on any Thing. To track a Thing's room location history set its locationHistoryLength to a number greater than zero (the default is nil. The method getLocationHistory can be used to retrieve a list containing the most recent rooms in which the Thing has been located, with the Thing's current Room at the end of the list. The method getPreviousLocation returns the previous room in which the Thing was located. If you want to track an object's location (i.e. it's immediate container) rather than its Room, you can set its trackRoomsOnly property to nil. For finer control still, you can override the trackedLocation property.
+---
+Thanks to work by Mitchell Mlinar, the functionality of the TEST command has now been substantially enchanced, not least to incorporate assertion-based testing. This now supports the following features:
+
+* Ability to define a set of commands to run in order.
+* Ability to set up a test with the player in a specific location and specific objects in their possession.
+* Ability to restore the game to the game state it was prior to the test running.
+* Ability to effectively restart the game prior to the test running.
+* Ability to actually test the outcome of commands such as location of the player, location of objects and even what messages were sent to the console; these will all start with the phrase assertXXX. An assertXXX will succeed or fail.
+* When running a test, have it fail when an assertXXX fails.
+* When running all tests, ability to STOP testing when a test fails.
+* When running all tests (the norm), collect the results from the tests and give a brief summary report.
+
+---
+A number of Actor-related Templates have been added or amended to allow the location of ActorStates, TopicGroups (and hence ConvNodes), TopicEntries, and AgendaItems to be defined through the template. This is principally for the benefit of users who don't like the + notation, but may also be of use for splitting complex Actors over more than one file.
+
+This now allows definitions such as:
+
+```
+jane: Actor 'Jane;pretty;woman;her' @lane
+    "She's quite pretty. "   
+;
+
+janeState: ActorState  @jane "Jane is standing here, smiling at you. "
+    'She\'s smiling at you. '    
+     isInitState = true
+;
+
+janeGroup: TopicGroup @janeState
+;
+
+AskTopic ->janeGroup @jane
+    "<q>I'm fine, thanks.</q>"    
+;
+
+AskTopic ->janeGroup @tWeather
+    "<q>It's not too bad, is it?</q>"   
+;
+```
+
+For ActorState, TopicGroup (and hence ConvNode), and AgendaItem templates the location is defined with the @ notation. Since this already has another meaning for TopicEntry, the TopicEntry template uses -> instead. For each of these templates, if the location property is defined through the template, it must come first.
+
+---
+Ending or Starting one Scene can now trigger the starting or ending of another (that depends on the starting or ending of the first) on the same turn. Previously this did not happen (or at least did not happen reliably). If you wish to restore the previous behaviour, you can do by setting sceneManager.sameTurnTrigger to nil.
+
+---
+Added new {name obj} and {name subj obj} message substitution parameters that can be used to output obj's name property (without articles). This can be used, for example, to create messages such as '{He dobj} look{s/ed} like a perfectly ordinary {name dobj}. '
+
+---
+Added a new UnlistedTravelConnector class, which can be used for travel connections you don't want to show up in a lst of exits. It's principally for use with the new ulExit(dest) macro which can be used to set up an unlisted connection along the lines of:
+
+```
+insideBuilding: IndoorRoom 'Inside the Building'
+    "{I} {am} inside the building, a well house for a large spring. "     
+    out = atEndOfRoad
+    west asExit(out)     
+    xyzzy ulExit(inDebrisRoom)
+ ;
+```
+Assuming we had defined xyzzy as a custom direction, this would make the XYZZY command transport the player character to inDebrisRoom.
+
+To add a travel message to this definition, we could use the ulMsgExit(dest, msg) macro, like so:
+
+```
+    xyzzy ulMsgExit(inDebrisRoom, "{I am} translated in the twinkling of an eye. ")
+```
+To extend the same convenience to adding a travelDesc to an ordinary TravelConnectors we can now use the tcMsg(dest, msg) macro, which can be used like so:
+
+```
+    out tcMsg(atEndOfRoad, "{I} step{s/ed} outside. ")
+```
+
+---
+Previously, if a Room's direction property was defined as a method (or expression), the library ignored the return value from that method or expression. Now, however, if such a method or expression evaluates to a viable TravelConnector the game will attempt travel via that connector, allowing us to write, for example:
+
+```
+ hall: Room 'Hall'
+    north = magicRing.isIn(gActor) ? magicRoom : kitchen
+    ...
+ ;
+ ```
+
+There may be occasional cases where this won't do everything needed and where we may be better off defining a TravelConnector with a variable destination, especially if we really need the full functionality of a TravelConnector, but this shortcut may often prove convenient and should normally work well enough. If it doesn't. you can used the new VarDest mix-class introduced immediately below.
+
+---
+There is now a VarDest mix-in class to aid with the definition of TravelConnectors that have variable destinations. To use it, place VarDest first in the class list and use the calcDest method to define the TravelConnector's destination, for example:
+
+```
+ hall: Room 'Hall'
+    north: VarDest, TravelConnector
+    { 
+       calcDest = magicRing.isIn(gActor) ? magicRoom : kitchen
+    }
+    ...
+ ;
+ ```
+This ensures that the destination is re-evaluated only once per turn, which is essential if re-evaluating it might result in different results (for example, because it includes an element of randomization), and might be beneficial if recalculting the destination would be complex or time-consuming. In the example above neither is the case, so that we could just define the destination property directly and dispense with VarDest and calcDest. It would, however, be necessary to retain them if we instead defined something like:
+
+```
+ hall: Room 'Hall'
+    north: VarDest, TravelConnector
+    { 
+       calcDest = rand(100) < 30 ? magicRoom : kitchen
+    }
+    ...
+ ;
+ ```
+
+---
+Previously, if travel was carried out via a TravelConnector whose destination evaluated to nil, the actor (often the playerCharacter) would be moved into nil, which almost certainly isn't what's wanted. Now a TravelConnector with a nil destination will be treated as if it wasn't there (so it won't be mentioned in an exitLister and travel won't be attempted, just as if the corresponding direction property had been defined as nil). This allows us to write code like:
+
+```
+hall: Room 'Hall'
+    north: TravelConnector
+    { 
+       destination = magicRing.isIn(gActor) ? magicRoom : nil
+    }
+    ...
+ ;
+``` 
+And have the connection appear to be present only if the player character is carrying the magic ring.
+
+This is almost certainly the better behaviour, but if you want to restore the previous behaviour you can do so by defining nilBlocksTravel = nil either on the TravelConnector class or on one or more individual TravelConnectors.
+
+---
+There is now a SpecialTravelAction class which can be used to define special, non-directional travel actions which work in conjunction with non-directional travel properties on Rooms. For example, we can now define:
+
+```
+DefSpecialTravel(Xyzzy, &xyzzy, 'xyzzy') darkTravelAllowed = true;
+DefSpecialTravel(Plugh, &plugh, 'plugh') darkTravelAllowed  = true;
+```
+
+insideBuilding: IndoorRoom 'Inside the Building'
+    "{I} {am} inside the building, a well house for a large spring. " 
+    out tcMsg(atEndOfRoad, "{I} step{s/?ed} outside. ")
+    west asExit(out)   
+    
+    xyzzy ulMsgExit(inDebrisRoom, "{I am} translated in the twinkling of an eye. ")
+    plugh = atY2            
+;
+```
+The Jump action has been modified to work as a SpecialTravelAction and a new ClimbVague SpecialTravelAction (triggered by CLIMB) added, which now allow code like:
+
+```
+lowCave: Room 'low cave' 
+   "There is very little headroom here. "
+   jump = "Ouch! You just banged your head on the ceiling! "
+   climb = "There's nowhere to climb to here. "
+   ...
+;
+```
+
+---
+There is now a new ProxyExit class that can be used in conjuction with SpecialTravelActions and non-directional travelk properties to define a set of Decoration objects representing generic paths, passages and the like that are notionally present in rooms that define the corresponding non-directional travel property, e.g.:
+
+```
+ProxyExit 'passage'
+    "Passages are just passages. "
+    exitProp = &passage
+    travelAction = PassageAction
+    notImportantMsg = 'You can just type PASSAGE to go through it. '
+    dobjFor(GoAlong) asDobjFor(TravelVia)
+    dobjFor(Follow) asDobjFor(TravelVia)
+    dobjFor(ClimbDown) asDobjFor(TravelVia)
+    dobjFor(ClimbUp) asDobjFor(TravelVia)
+    decorationActions = inherited + [Follow, GoAlong, ClimbDown, ClimbUp]
+;
+```
+Will place a basic passage decoration in every room that defines a passage property that will respond appropriately to ENTER PASSAGE, FOLLOW PASSAGE, GO ALONG PASSAGE, GO THROUGH PASSAGE, GO DOWN PASSAGE and GO UP PASSAGE as well as giving a suitable generic response to X PASSAGE, thereby avoiding the need to define a whole lot of individual Passage objects just to handle commands directed at any passages that might be mentioned in room descriptions.
+
+There is also a new proxyExits extension which contains predefined ProxyExit objects for doors, passages, paths and archways along with the corresponding SpecialTravelActions.
+
+---
+There is now a new gToksInclude(tok) macro which can be used to test whether tok is in the list of tokens entered in the player's command. For example, if the player typed TAKE GREEN BUCKET, gToksInclude('green') will evaluate to 2, while gToksInclude('red') will evaluate to nil.
+
+---
+It is now possible to use Short Form Verb Definitions to abbreviate the definition of new Actions and their associated VerbRules by using the new macros DefineIVerb(), DefineTVerb() and DefineTIVerb(). For example, instead of having to define:
+
+```
+VerbRule(Foo)
+   'foo' singleDobj
+   : VerbProduction
+   action = Foo
+   verbPhrase - 'foo/fooing (what)'  
+   missingQ = 'what do you want to foo'
+;
+
+DefineTAction(Foo)
+;
+```
+We can now just define:
+
+```
+DefineTVerb(Foo, 'foo' singleDobj, 'foo', 'fooing');
+Which expands to exactly the same code, but with a good deal less typing. DefineIVerb(name, grem, inf, partc) can be used ro define an IAction and its associated VerbRule together, DefineTVerb(name, grem, inf, partc) a TAction and its associated VerbRule, and DefineTIVerb(name, grem, inf, partc, prep) a TIAction and its associated VerbRule. In each case name is the name of the Action and the VerbRule tag, gram is the grammar (e.g. 'foo' singleDobj) that matches the action, inf the infinitive form to be used in the verbPhrase (e.g. 'foo'), partc the participle form (e.g. 'fooing') and prep the preposition used in a TIAction (e.g., 'with' in a FooWith action).
+```
+
+---
+In the MultiLoc moveIntoAdd(loc) and moveInto(loc) method, the loc parameter may now be supplied as a list of objects (Things, Rooms or Regions) as well as a single object.
+
+---
+The English specific part of the library defines a Doer that translates REMOVE X to TAKE X unless X is wearable in ehich case REMOVE is treated as DOFF X. The new English library Thing property separateRemove can be set to true if you want to bypass this Doer and define separate Remove handling on one or more Things.
+
+---
+The new Thing property contentsSublisted can now be used to determine whether an object's contents should be parenthically sublisted, for example 'a blue box (in which is an orange pen and a ripe banana)' when that object (in this example, the blue box) appears in a list.
+
+---
+Again with thanks to Mitch Mlinar, there is now a new RemapCmd class which allows game authors to remap (or reinterpret) player input into any desired command under author-defined conditions. It functions partway between a StringPreParser and Doer (at a rough approximation, it provides a Doer-like interface to an operation akin to that of a StringPreParser).
+
+---
+There is now a new library version called Adv3LitePlus which incorporates the full adv3Lite library plus most of the extensions. This may be useful for people who want to explore everything Adv3Lite can do or who are planning a complicated project needing many extended features, in either case without having to add in lots of extensions manually.
+
+---
+There are now three Room properties, noExits, listExits(lst, cnt) and listStatusExits(lst, cnt) that can be used to customize the way exits are shown in the statusline exit lister.
+
+---
+There's now a second template for SpecialVerb allowing properties to be defined in two different orders, so that the following two definitions are precisely equivalent:
+
+```
+SpecialVerb 'ring' 'push' @doorbell;
+```
+Can now also be:
+```
+SpecialVerb 'ring' @doorbell 'push';
+```
+This avoids the need to remember which is the correct order, epecially for users who may find the second order more intuitive than the first.
+
+---
+There also some new Templates for Passage, Stairways and Door, which allow a variety of placements for the -> element, which denotes the destination of a Passage or Stairway or the otherSide of a Door. Note that these are not for use with the double sided versions.
+
+---
+Previously, a DSConn's (DSPassage, DSDoor or the like) room1 and room2 properties both had to be defined as top-level rooms. That requirement has now been relaxed so that such double-sided connectors can instead be located in other objects, such as an Enterable to which they provide the way in. This may be particularly useful where the Enterable object may be moved around in the course of play (typically because it represente the exterior of a vehicle whose interior is implemented as one or more top level rooms).
+
+---
+Previously, messages defined in a CustomMessage objects could not change the list of numbered parameters from that used in the base BMsg() or DMsg(). In other words, if the original message was something DMsg(my message, '{I} put {1} in {2}, gDobj.theName, gIobj.theName), any variant defined in a CustomMessages object could use only the same arguments, in this case gDobj.theName and gIobj.theName, for its own positional substitutions (with {1} or {2}), a restriction that might be particularly inconvenient for translators. It is now possible to get round this restriction with CustomMessage definitions like:
+
+```
+CustomMessages
+    [
+        Msg(doorway desc, ['A doorway in {1} is like any other. ', {:gRoom.theName}])        
+    ]
+;
+```
+Which will cause the {1} parameter to be replaced by the name of the player character's current room. Note, however, how we have to define this vie an anonymous function. The following would compile and run but would not do what we probably wanted:
+
+```
+CustomMessages
+    [
+        Msg(doorway desc, ['A doorway in {1} is like any other. ', gRoom.theName])        
+    ]
+;
+```
+Which would result in {1} being always replaced with the name of the room the player character started out in, rather than their current room.
+
+---
+The function makeListStr now has an optional fourth parameter suppressStateInfo. If this is passed as true then the resulting list with exlude the state info, such as '(providining light)', from the resulting list.
+
+---
+AskConnector will now also work (with certain limitations) if its options list contains a list of Rooms. In particular, Rooms and non-Rooms may not be included in the same options list. You can, however create the appearance of including them in the same list by using ProxyRooms in the options list in place of Rooms, where ProxyRoom is a special class of Passage designed for this purpose, but also more generally useful for the handling the presence of neighbouring rooms mentioned in room descriptions.
+
+---
+There is now a new <<mention name *>> string template that can be used in conjunction with the new Thing property mentionName to facilitate customizing how an object is named in this kind of context.
+
+---
+The functionality of remap has now been enhanced, so that in addition to defining a single object to which the action is redirected, we can also define a list giving the action and objects we want the current action to be remapped to. For example we can now define:
+
+```
+fred: Actor 'Fred;;man;him' @roundroom
+    "He looks just like he always does. "
+    iobjFor(ThrowAt) 
+    {
+        remap = [GiveTo, gDobj, self]
+    }   
+    iobjFor(ThrowTo) 
+    {
+        remap = [GiveTo, gDobj, self]
+    } 
+    
+    specialDesc = "Fred is standing in the middle of the room. "
+;
+```
+This will cause THROW X AT FRED or THROW X TO FRED to be remapped to GIVE X TO FRED. Note that remap can also be defined as an expression or method that evaluates to/returns different objects and/or lists under different circumstances.
+
+---
+Added a new getConnectorTo(dest) method to the Room class. This returns the travel connector by which one needs to travel from the Room to reach dest, assuming dest is a neighbouring Room. If no such connector exists, the method returns nil.
+
+---
+The Passage, PathPassage, Door, StairwayUp and StairwayDown classes now define location = lexicalParent. This is to facilitate the defining of physical travel connectors of these classes as anonymous nested objects on room direction properties, for example:
+
+```
+hall: Room 'You are in the hall. A passage leads north. "
+   north: Passage 'passage' -> kitchen "The pasage leads north. " {}
+:  
+``` 
+This could be done in user code, of course, by defining `location = lexicalParent` on each such anonymous nested travel connector object, but it is all too easy to forget to do this (leading to potentially obscure bugs) and in any cases defining this on the class may save game authors quite a bit of typing if they want to define many passage, stairway and/or door objects in this way.
+
+Note that this doesn't affect the DS (double-sided) versions of such objects, since these all use MultiLoc's definition of location. It also shouldn't affect any single-sided doors, passages or doorways defined as separate named objects, since user code should in any case define its own definition of the location of such objects.
+
+---
+Fixed minor quirk in the preinitialization of Doors which could result in unncessary warnings about some Doors lacking an otherSide (when the game was compiled for debugging). The library automatically fixes this when one Door defines an otherSide and the other doesn't, so the warnings were spurious (but occurred when the Door without an otherSide was preinitialised before the one with).
+
+---
+Fixed a minor bug that could prevent adv3Liter games from compiling (or compiling without warnings).
+
+---
+Fixed bug that caused a run-time error when doInstead(Go, someDir) is called from a Doer.
+
+---
+Fixed bug in adv3Liter where the conversationManager wasn't being added to the output stream at preinit (meaning the <.reveal> and <.unreveal> tags weren't working in adv3Liter and adv3Litest).
+
+---
+Fixed bug in advLiter where the file menucon.t was missing from the adv3Liter library, with the result that menus wouldn't work.
+
+---
+Fixed bug in UnlistedProxyConnector that allowed travel through the connector the proxy was for when that connector was not apparent (in other words, asExit(foo) was allowing travel to go ahead even when the isConnectorApparent property of the TravelConnector defined on foo evaluated to nil).
+
+---
+Fixed bug with the default lockability of a DSDoor. According to the manual this should be lockableWithKey on anything that defines a non-nil keyList property, but it was instead defaulting to notLockable regardless. This has now been corrected.
+Fixed bug that made the actor get of a vehicle they were meant to be travelling in before travel takes place.
+
+---
+Fixed bug in TIAAction extension which caused a compiler error (through referring to an OutputFilter that no longer exists).
+
+---
+Fixed bug that could cause an error at preinit due to a sequencing problem in the initializationn of pronouns.
+
+---
+Fixed bug that could cause a runtime error when anynomous functions are used in the definition of Custommessages.
+
+---
+Fixed bug that could cause a runtime error in the calculation of the location of a MultiLoc at the start of the game
+
+---
+Fixed bug (or maybe just design quirk?) that could result in an object's disambigName not being used (as one might expect it to be) in a disambiguation question. This could occur when the objects' names were different (e.g. 'black rod' and 'marked rod') but both could match the same noun phrase input by the player (e.g. 'black rod' where 'black' was included in the vocab of the marked rod).
+
+---
+Fixed bug with the keyList property on DSDoor (which simply wasn't working). The fix makes DSDoor use Thing's preinitThing method and removes the preinitThing override on MultiLoc.
+
+---
+Fixed bug (or at least, undesirable feature) by which defining location = lexicalParent on a nested object did not result in the nested object being placed in its lexicalParent's contents list (so it did not appear to be present in its location).
+
+---
+
+
 # Version 2.2.1 (13-Jun-2025)
 
 Added a scriptedTravelTo(dest) method to the Actor class to send an NPC on a path to a predetermined destination or along a defined route.
