@@ -3,7 +3,8 @@
 The VERSION command can now be abbreviated to VER.
 
 ---
-It is now possible to track the room location history of a Thing. This is probably most useful on Actors but can be used on any Thing. To track a Thing's room location history set its locationHistoryLength to a number greater than zero (the default is nil. The method getLocationHistory can be used to retrieve a list containing the most recent rooms in which the Thing has been located, with the Thing's current Room at the end of the list. The method getPreviousLocation returns the previous room in which the Thing was located. If you want to track an object's location (i.e. it's immediate container) rather than its Room, you can set its trackRoomsOnly property to nil. For finer control still, you can override the trackedLocation property.
+It is now possible to track the room location history of a Thing. This is probably most useful on Actors but can be used on any Thing. To track a Thing's room location history set its locationHistoryLength to a number greater than zero (the default is nil. The method getLocationHistory can be used to retrieve a list containing the most recent rooms in which the Thing has been located, with the Thing's current Room at the end of the list. The method getPreviousLocation returns the previous room in which the Thing was located. If you want to track an object's location (i.e. its immediate container) rather than its Room, you can set its trackRoomsOnly property to nil. For finer control still, you can override the trackedLocation property.
+
 ---
 Thanks to work by Mitchell Mlinar, the functionality of the TEST command has now been substantially enchanced, not least to incorporate assertion-based testing. This now supports the following features:
 
