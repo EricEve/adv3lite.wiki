@@ -4,8 +4,8 @@ Adv3Lite is a _library_ of software modules, written in the TADS 3 language, for
 
 The origin, aims and design principles underlying adv3Lite are discussed on the [Design Aims](./Design-Aims) page.
 
-If you're interested in trying adv3Lite or in updating your current version, you may wish to refer to the [Installing and Using Adv3Lite](./Installing-and-Using-Adv3Lite) page. Or you can download the latest version of adv3Lite (2.2.1) from
-[GitHub](https://github.com/EricEve/adv3lite/releases/download/v.2.2.1/adv3Lite.2-2-1.zip). You may wish to create an adv3Lite folder under your TADS 3/extensions folder to copy the files into (or else delete the contents of your existing adv3Lite folder and then extract the contents of the Dropbox zipfile into there).
+If you're interested in trying adv3Lite or in updating your current version, you may wish to refer to the [Installing and Using Adv3Lite](./Installing-and-Using-Adv3Lite) page. Or you can download the latest version of adv3Lite (2.2.2) from
+[GitHub](https://github.com/EricEve/adv3lite/archive/refs/tags/v.2.2.2.zip). You may wish to create an adv3Lite folder under your TADS 3/extensions folder to copy the files into (or else delete the contents of your existing adv3Lite folder and then extract the contents of the Dropbox zipfile into there).
 
 Adv3Lite comes with an abundant selection of reference and tutorial documentation, but if you need help on getting started with learning how to use the system you can consult the [Learning adv3Lite](./Learning-adv3Lite) page.
 
@@ -13,4 +13,4 @@ You may then find it helpful to look at the [Cloak of Darkness](./Cloak-of-Darkn
 
 For guidance on submitting bug reports, feature requests, and potential code fixes to adv3Lite, please see the [Contributing](./Contributing) page.
 
-Finally, ad3Lite users thinking of updating to (or trying out) the latest 1.6 beta may wish to view the [Change log](./Change-log) to see what's changed since the previous (v 1.5) release.
+Finally, adv3Lite users might like to visit Mitch Mlinar's [GitHub site](https://github.com/ucode81/adv3lite-tads3-utils/tree/main) for some useful utilities for use with adv3Lite.
