@@ -201,7 +201,6 @@ DefineTVerb(Foo, 'foo' singleDobj, 'foo', 'fooing');
 ```
 
 Which expands to exactly the same code, but with a good deal less typing. DefineIVerb(name, grem, inf, partc) can be used ro define an IAction and its associated VerbRule together, DefineTVerb(name, grem, inf, partc) a TAction and its associated VerbRule, and DefineTIVerb(name, grem, inf, partc, prep) a TIAction and its associated VerbRule. In each case name is the name of the Action and the VerbRule tag, gram is the grammar (e.g. 'foo' singleDobj) that matches the action, inf the infinitive form to be used in the verbPhrase (e.g. 'foo'), partc the participle form (e.g. 'fooing') and prep the preposition used in a TIAction (e.g., 'with' in a FooWith action).
-```
 
 ---
 In the MultiLoc moveIntoAdd(loc) and moveInto(loc) method, the loc parameter may now be supplied as a list of objects (Things, Rooms or Regions) as well as a single object.
