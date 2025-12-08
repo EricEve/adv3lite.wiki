@@ -70,6 +70,7 @@ To add a travel message to this definition, we could use the ulMsgExit(dest, msg
 ```
     xyzzy ulMsgExit(inDebrisRoom, "{I am} translated in the twinkling of an eye. ")
 ```
+
 To extend the same convenience to adding a travelDesc to an ordinary TravelConnectors we can now use the tcMsg(dest, msg) macro, which can be used like so:
 
 ```
@@ -110,7 +111,7 @@ This ensures that the destination is re-evaluated only once per turn, which is e
     }
     ...
  ;
- ```
+```
 
 ---
 Previously, if travel was carried out via a TravelConnector whose destination evaluated to nil, the actor (often the playerCharacter) would be moved into nil, which almost certainly isn't what's wanted. Now a TravelConnector with a nil destination will be treated as if it wasn't there (so it won't be mentioned in an exitLister and travel won't be attempted, just as if the corresponding direction property had been defined as nil). This allows us to write code like:
@@ -198,6 +199,8 @@ We can now just define:
 
 ```
 DefineTVerb(Foo, 'foo' singleDobj, 'foo', 'fooing');
+```
+
 Which expands to exactly the same code, but with a good deal less typing. DefineIVerb(name, grem, inf, partc) can be used ro define an IAction and its associated VerbRule together, DefineTVerb(name, grem, inf, partc) a TAction and its associated VerbRule, and DefineTIVerb(name, grem, inf, partc, prep) a TIAction and its associated VerbRule. In each case name is the name of the Action and the VerbRule tag, gram is the grammar (e.g. 'foo' singleDobj) that matches the action, inf the infinitive form to be used in the verbPhrase (e.g. 'foo'), partc the participle form (e.g. 'fooing') and prep the preposition used in a TIAction (e.g., 'with' in a FooWith action).
 ```
 
