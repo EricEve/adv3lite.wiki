@@ -1,3 +1,88 @@
+# Version 2.2.3 (31-August-2026)
+
+Added a second way of defining topics that should not be matched by a DefaultTopic by defining the topic's isCommonTopic property as either true or a list of ActorStates. If it's true then the topic won't be matched at all by the DefaultTopic. If it's a list of ActorStates then it won't be matched by any DefaultTopic in any of those ActorStates. This allows the TopicEntries relating to those topics to be defined directly under the Actor (or in a TopicGroup under the Actor) and made available to all or to selected ActorStates.
+
+---
+Added the facility to choose between three suggestion styles when listing suggested topics of conversation. This allows game authors more control over how lists of topic suggestions should introduced and the absence of current suggestions described according to the needs of their game. The three possibilities are suggestionStyleExhaustive (the way it was before this update), suggestionStyleOpen (which suggests there may be more topics available than those listed) and suggestionStyleAuto (the new default, which switches between the other two according to context, using the open style when there are, in fact, other available topics the player could try). If you want to keep the old, 'exhaustive' style you can do so by setting conversationSuggestionLister.conversationStyle to suggestionStyleExhaustive.
+
+---
+Added a new requiresTouching(obj) method to TAction and IAction to determine whether carrying out the action on obj as either direct object or indirect object (in the case of a TIAction) would require the player to be able to touch obj. This might typically be used in a beforeAction() or afterAction() method along the lines of:
+
+```
++ agathaWatchingState: ActorState
+     specialDesc = "Aunt Agatha is watching you closely. ";
+     beforeAction()
+     {
+         if(delicateVase is in (gDobj, gIobj) && gAction.requiresTouching(delicateVase))
+         {
+            "<q>Please don't touch that vase; it's very delicate!</q> Aunt Agatha cries. ";
+            exit;
+         }         
+     }
+;     
+```
+
+Added two new Thing properties isSoundproof and isSmellproof which now control whether actors can hear and smell through closed containers. These properties don't do anything you can't do with canHearIn, canHearOut, canSmellIn and canSmellOut, whose values now partly depend on these two new properties, but they remove the need to override both canHearIn and canHearOut or both canSmellIn and canSmellOut to control whether a particular closed container is permeable to sound or smell. It also brings the handling of sound and smell more in line with that of sight. By default, isSoundproof is nil and isSmellproof is true, since this preserves the previous default values of the canSmell/HearIn/Out properties. This change should also have no effect on existing code that has overridden any of the canSmell/HearIn/Out properties (except, of course, that the new isSoundproof and isSmellproof properties will not have any effect where canSmell/HearIn/Out has been overridden). The principal reason why isSoundproof and isSmellproof work the other way round from isTransparent is that it is hard to come up with neat terms meaning 'transparent to sound/smell'.
+
+---
+It's now also possible to define length and maxLength properties on a Thing where bulk alone may be insufficient to model realistically what can fit in what. If both A.length and B.maxLength are non-nil, then A.length must not exceed B.maxLength if A is to fit into B. By default length is nil and maxLength is set to the value of length so that existing code won't be affeccted and games that don't want to use this feature can safely ignore it.
+
+---
+Tweaked the way TopicEntry.getBestMatch() selects the TopicEntry that matches what the player entered. This involved commenting out a couple of lines that seemed to be eliminating possible matches too soon on the basis of name length. The matching seems to work better without the commented out lines but they'll be left commented out rather than deleted for now in case removing them turns up other problems (though it seems less likely than not that it will).
+
+---
+Changed the way the TAKE command is handled when it is used on an indefinite collection of objects referred to by a plural, for example, TAKE DOCUMENTS. In this situation the Take action now uses its execGroup() method to handle the situation more elegantly when the player doesn't have room to hold all the objects in question. Any single items that are individually too big to hold are removed from the list of objects to be taken and reported on separately. The remaining list is then sorted in ascending order of bulk. The execGroup() method then works out which of these can be held before the actor runs out of room to hold. The result is that the player is first told which items the actor picks up and then which the actor doesn't have any room left to hold, which is rather neater than what came before when the failure messages preceded the list of items taken. Note that this does not happen if the actor is carrying a BagOfHolding since it would defeat the operation of the BagOfHolding. If for any reason you don't like this new handling, you can disable it by setting Take.advancedGroupHandling to nil.
+
+A corresponding but rather simpler change has been made to DROP. Here the effect is to avoid the reporting of the failure to drop various objects the player wasn't holding in the first place, so that, for example, DROP DOCUMENTS now only applies to documents the player is currently holding. If the command DROP Xs is issued when the player isn't holding any Xs the game with now respond with "You aren't holding any". Once again, ff for any reason you don't like this new behaviour, you can disable it by setting Drop.advancedGroupHandling to nil.
+
+---
+Tweaked the use of the unhides property on Action. The purpose of this property is to prevent the isHidden property preventing obects from matching their vocab when hidden for actions (such as PURLOIN) for which unhides is true. In addition to true, unhides can now be set to the role (e.g., IndirectObject) to which it should apply (if it doesn't apply to all the roles for that action). This is intended for actions in which the role in question (most usually the IndirectObject) applies to a topic rather than directly to a physical object (e.g. in ASK FRED ABOUT BETTY, Betty functions as a topic, not an object that needs to be physically present for the action to take place). The unhides property has now been appropriately defined on all actions (mainly conversational actions) for which one of the objects is a topic. This now avoids the problem that could occasionally occur when the player attempts to talk about something that is currently hidden (isHidden = true) but might nevertheless be known about.
+
+---
+Added a new aHrefFmt() to facilitate custom formatting of hyperlinks that execute commands when clicked.
+
+---
+The Command Help extension now makes use of this new function to allow custom formatting of the hyperlinks it displays, via overriding CmdMenu.hlinkFormat to a string in the format 'openingText|closingText', e.g. '<b><u><FONT COLOR=GREEN>|</FONT></u></b>'.
+
+---
+POSSIBLE COMPATIBILITY ISSUE. Fixed an inadvertent libary change that erroneously added a second parameter to the TravelConnector method explainTravelBarrier(). The manual states that it should be explainTravelBarrier(traveler), and this is what it has now been changed back to. If, however, there is any user code that has extensively used explainTravelBarrier(traveler, connector), as on the TravelerBarrier class (and as in the erroneous change to TravelConnector), compatibility can be maintained by overriding TravelConnector.explainTBParams to 2.
+
+---
+Bug fixed which caused a two-turn delay on the showing of ExtraHints. The ExtraHint mechanism now uses a PromptDaemon instead of an ordinary Daemon so that, if desired, ExtraHints can be displayed as soon as they're wanted.
+
+---
+Fixed a couple of errors in the DefineTIVerb() and DefineTVerbS() macros.
+
+---
+Fixed a bug in the calling of activateState(actor, oldState), in which oldState was being passed as the new ActorState, instead of the previous ActorState, as intended.
+
+---
+Fixed a bug that could cause the duplicate listing of a suggested topic when the TopicEntry matches a matchPattern (regex), particularly when the TopicEntry had an active AltTopic.
+Fixed a bug in the Collective extension in which referring to a Collective object as 'them' failed to be recognized as a collective match (matching the Collective rather than one of the objects it's meant to be a Collective for).
+
+---
+Fixed a Doer bug that could cause a runtime error from a RemapCmd.
+
+---
+Fixed some typo bugs in actor.t and pathfind.t that would have prevented pathfinding working properly in the event of encountering a locked door or remapping of some actions.
+
+---
+Removed a specialized ActorTopicEntry template for use with Facts that was masking out a more commonly used template, causing ActorTopicEntries matching a list of topics not to be matched.
+
+---
+Fixed a couple of typos (unwanted extra spaces) in the explanations of the enumerating and hyperlinking options for suggested topic listings.
+
+---
+Fixed a bug in the sayNoDestination() method of TravelConnector that could cause a run-time error.
+
+---
+Fixed formatting bug in the Command Help extension that wasn't inserting a space between the second word of a two-word suggested action name and the noun it was meant to act on, e.g. CLIMB DOWNLADDER instead of CLIMB DOWN LADDER.
+
+---
+Fixed a couple of notification messages (for turning off disambig enums and tips) that used duplicate message IDs.
+
+---
+
 # Version 2.2.2 (08-December-2025)
 
 The VERSION command can now be abbreviated to VER.
